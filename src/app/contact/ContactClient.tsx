@@ -1,0 +1,326 @@
+"use client";
+
+import React, { useState } from "react";
+import { ArrowUpRight, Check, MessageCircle, AlertCircle, ChevronDown } from "lucide-react";
+import { MotionReveal } from "@/components/MotionReveal";
+
+interface ContactClientProps {
+  settings: any;
+  services: { id: string; title: string }[];
+}
+
+export default function ContactClient({ settings, services }: ContactClientProps) {
+  const [fullName, setFullName] = useState("");
+  const [company, setCompany] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [serviceId, setServiceId] = useState("");
+  const [needDesc, setNeedDesc] = useState("");
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState(false);
+
+  const primaryPhone = "+228 79652929";
+  const secondaryPhone = "+228 96065418";
+  const whatsappDisplay = "+228 96065418";
+  const whatsappNumber = (settings?.whatsapp || "22896065418").replace(/[^0-9]/g, "");
+  const emailDisplay = settings?.email || "dimagncy82@gmail.com";
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+
+    if (!fullName.trim() || !email.trim() || !phone.trim() || !needDesc.trim()) {
+      setError("Champs requis manquants.");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const selected = services.find((s) => s.id === serviceId);
+      const serviceName = selected ? selected.title : "Contact Direct";
+
+      const res = await fetch("/api/requests", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName,
+          company,
+          email,
+          phone,
+          serviceId: serviceId || null,
+          serviceName,
+          needDesc,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Erreur d'envoi.");
+      setSuccess(true);
+    } catch (err: any) {
+      setError(err.message || "Erreur.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleWhatsAppDirect = () => {
+    const text = encodeURIComponent(
+      `Bonjour DIM !\nNom : ${fullName}\nEmail : ${email}\nTel : ${phone}`
+    );
+    window.open(`https://wa.me/${whatsappNumber}?text=${text}`, "_blank");
+  };
+
+  return (
+    <div className="bg-white text-[#09090B] pt-28 sm:pt-32 pb-24">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        {/* Giant 1-word header */}
+        <MotionReveal className="pt-6 pb-10 border-b-2 border-dim-line flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <h1 className="font-display font-extrabold text-4xl sm:text-7xl tracking-[-0.045em] leading-[0.94] uppercase">
+            CONTACT<span className="dim-gradient-text">.</span>
+          </h1>
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dim-surface font-heading font-bold text-sm uppercase tracking-wider text-[#09090B] self-start md:self-auto">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#25D366]" />
+            Réponse 24h
+          </span>
+        </MotionReveal>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-10 sm:pt-12">
+          {/* Left: Direct 1-Click Tiles */}
+          <div className="lg:col-span-5 flex flex-col gap-5">
+            <MotionReveal>
+              <a
+                href={`https://wa.me/${whatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="dim-tile group rounded-3xl p-7 flex items-center justify-between gap-4 overflow-hidden"
+              >
+                <div className="min-w-0">
+                  <span className="font-heading font-bold text-sm uppercase tracking-wider opacity-65">
+                    WhatsApp
+                  </span>
+                  <p className="font-display font-extrabold text-xl sm:text-2xl mt-1">
+                    {whatsappDisplay}
+                  </p>
+                </div>
+                <div className="w-12 h-12 rounded-2xl bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-md">
+                  <MessageCircle className="w-6 h-6" />
+                </div>
+              </a>
+            </MotionReveal>
+
+            <MotionReveal delay={0.05}>
+              <div className="rounded-3xl border-2 border-dim-line p-7 bg-white space-y-3">
+                <span className="font-heading font-bold text-sm uppercase tracking-wider text-ink-muted block">
+                  Téléphone
+                </span>
+                <div className="flex flex-col gap-2">
+                  <a
+                    href="tel:+22879652929"
+                    className="group flex items-center justify-between py-2.5 px-3.5 -mx-3.5 rounded-2xl hover:bg-[#09090B] hover:text-white transition-colors"
+                  >
+                    <span className="font-display font-extrabold text-xl sm:text-2xl">
+                      {primaryPhone}
+                    </span>
+                    <ArrowUpRight className="w-5 h-5 shrink-0" />
+                  </a>
+                  <a
+                    href="tel:+22896065418"
+                    className="group flex items-center justify-between py-2.5 px-3.5 -mx-3.5 rounded-2xl hover:bg-[#09090B] hover:text-white transition-colors"
+                  >
+                    <span className="font-display font-extrabold text-xl sm:text-2xl">
+                      {secondaryPhone}
+                    </span>
+                    <ArrowUpRight className="w-5 h-5 shrink-0" />
+                  </a>
+                </div>
+              </div>
+            </MotionReveal>
+
+            <MotionReveal delay={0.1}>
+              <a
+                href={`mailto:${emailDisplay}`}
+                className="dim-tile group rounded-3xl p-7 flex items-center justify-between gap-4 overflow-hidden"
+              >
+                <div className="min-w-0">
+                  <span className="font-heading font-bold text-sm uppercase tracking-wider opacity-65">
+                    Email
+                  </span>
+                  <p className="font-display font-bold text-sm sm:text-lg mt-1 break-all sm:truncate">
+                    {emailDisplay}
+                  </p>
+                </div>
+                <div className="w-11 h-11 rounded-full border-2 border-current/20 flex items-center justify-center shrink-0">
+                  <ArrowUpRight className="w-5 h-5" />
+                </div>
+              </a>
+            </MotionReveal>
+          </div>
+
+          {/* Right: Luxury Editorial Form Card */}
+          <MotionReveal delay={0.08} className="lg:col-span-7">
+            <div className="rounded-[32px] border-2 border-[#E4E4E7] bg-white overflow-hidden shadow-[0_24px_60px_-24px_rgba(9,9,11,0.14)]">
+              <div className="h-2 w-full dim-gradient-bg" />
+
+              <div className="p-7 sm:p-10">
+                {success ? (
+                  <div className="py-12 text-center flex flex-col items-center">
+                    <div className="w-20 h-20 rounded-3xl dim-gradient-bg text-white flex items-center justify-center mb-6 shadow-xl">
+                      <Check className="w-10 h-10 stroke-[3]" />
+                    </div>
+                    <h2 className="font-display font-extrabold text-4xl tracking-tight">
+                      ENVOYÉ<span className="dim-gradient-text">.</span>
+                    </h2>
+                    <p className="mt-3 px-4 py-1.5 rounded-full bg-dim-surface font-heading font-bold text-sm uppercase tracking-wider text-[#09090B]">
+                      Réponse sous 24h
+                    </p>
+
+                    <button
+                      onClick={handleWhatsAppDirect}
+                      className="mt-8 px-8 py-4 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-heading font-bold text-base sm:text-lg inline-flex items-center gap-2.5 shadow-lg transition-all"
+                    >
+                      <MessageCircle className="w-5 h-5" />
+                      <span>Continuer sur WhatsApp</span>
+                      <ArrowUpRight className="w-5 h-5" />
+                    </button>
+                  </div>
+                ) : (
+                  <div>
+                    <div className="flex items-center gap-4 mb-8">
+                      <img
+                        src="/brand/logo-dim.jpg"
+                        alt="DIM"
+                        className="w-12 h-12 aspect-square object-contain rounded-xl shadow-sm shrink-0"
+                      />
+                      <div>
+                        <span className="block font-heading font-bold text-xs uppercase tracking-[0.16em] dim-gradient-text">
+                          VOTRE PROJET
+                        </span>
+                        <h2 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">
+                          DÉMARRER<span className="dim-gradient-text">.</span>
+                        </h2>
+                      </div>
+                    </div>
+
+                    <form onSubmit={handleSubmit} className="space-y-5">
+                      {error && (
+                        <div className="px-4 py-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-bold flex items-center gap-2.5">
+                          <AlertCircle className="w-5 h-5 shrink-0" />
+                          <span>{error}</span>
+                        </div>
+                      )}
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block font-heading font-bold text-xs uppercase tracking-[0.14em] text-[#09090B] mb-2">
+                            Nom *
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            value={fullName}
+                            onChange={(e) => setFullName(e.target.value)}
+                            placeholder="Votre nom"
+                            className="w-full px-4 py-4 rounded-2xl bg-[#FAFAFB] border-2 border-[#E4E4E7] hover:border-[#09090B]/40 focus:border-[#09090B] focus:bg-white text-[#09090B] placeholder:text-[#71717A] font-medium text-base focus:outline-none transition-all"
+                          />
+                        </div>
+                        <div>
+                          <label className="block font-heading font-bold text-xs uppercase tracking-[0.14em] text-[#09090B] mb-2">
+                            Entreprise
+                          </label>
+                          <input
+                            type="text"
+                            value={company}
+                            onChange={(e) => setCompany(e.target.value)}
+                            placeholder="Optionnel"
+                            className="w-full px-4 py-4 rounded-2xl bg-[#FAFAFB] border-2 border-[#E4E4E7] hover:border-[#09090B]/40 focus:border-[#09090B] focus:bg-white text-[#09090B] placeholder:text-[#71717A] font-medium text-base focus:outline-none transition-all"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block font-heading font-bold text-xs uppercase tracking-[0.14em] text-[#09090B] mb-2">
+                            Email *
+                          </label>
+                          <input
+                            type="email"
+                            required
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder="nom@email.com"
+                            className="w-full px-4 py-4 rounded-2xl bg-[#FAFAFB] border-2 border-[#E4E4E7] hover:border-[#09090B]/40 focus:border-[#09090B] focus:bg-white text-[#09090B] placeholder:text-[#71717A] font-medium text-base focus:outline-none transition-all"
+                          />
+                        </div>
+                        <div>
+                          <label className="block font-heading font-bold text-xs uppercase tracking-[0.14em] text-[#09090B] mb-2">
+                            WhatsApp *
+                          </label>
+                          <input
+                            type="tel"
+                            required
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
+                            placeholder="+228 ..."
+                            className="w-full px-4 py-4 rounded-2xl bg-[#FAFAFB] border-2 border-[#E4E4E7] hover:border-[#09090B]/40 focus:border-[#09090B] focus:bg-white text-[#09090B] placeholder:text-[#71717A] font-medium text-base focus:outline-none transition-all"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block font-heading font-bold text-xs uppercase tracking-[0.14em] text-[#09090B] mb-2">
+                          Prestation
+                        </label>
+                        <div className="relative">
+                          <select
+                            value={serviceId}
+                            onChange={(e) => setServiceId(e.target.value)}
+                            className="w-full appearance-none px-4 py-4 pr-11 rounded-2xl bg-[#FAFAFB] border-2 border-[#E4E4E7] hover:border-[#09090B]/40 focus:border-[#09090B] focus:bg-white text-[#09090B] font-heading font-bold text-base focus:outline-none transition-all"
+                          >
+                            <option value="">Sélectionner une prestation</option>
+                            {services.map((s) => (
+                              <option key={s.id} value={s.id}>
+                                {s.title}
+                              </option>
+                            ))}
+                          </select>
+                          <ChevronDown className="w-5 h-5 text-[#09090B] absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block font-heading font-bold text-xs uppercase tracking-[0.14em] text-[#09090B] mb-2">
+                          Objectif *
+                        </label>
+                        <textarea
+                          required
+                          rows={4}
+                          value={needDesc}
+                          onChange={(e) => setNeedDesc(e.target.value)}
+                          placeholder="Site web, Ads, Coaching..."
+                          className="w-full px-4 py-4 rounded-2xl bg-[#FAFAFB] border-2 border-[#E4E4E7] hover:border-[#09090B]/40 focus:border-[#09090B] focus:bg-white text-[#09090B] placeholder:text-[#71717A] font-medium text-base focus:outline-none transition-all resize-none"
+                        />
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={loading}
+                        className="group w-full py-4 sm:py-5 rounded-2xl bg-[#09090B] hover:dim-gradient-bg text-white font-heading font-bold text-base sm:text-lg inline-flex items-center justify-center gap-2 shadow-lg transition-all duration-300 disabled:opacity-50"
+                      >
+                        <span>{loading ? "Envoi..." : "Envoyer"}</span>
+                        {!loading && (
+                          <ArrowUpRight className="w-5 h-5 stroke-[2.5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        )}
+                      </button>
+                    </form>
+                  </div>
+                )}
+              </div>
+            </div>
+          </MotionReveal>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Syne', 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #09090B;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FFFFFF;
+}
+::-webkit-scrollbar-thumb {
+  background: #09090B;
+  border-radius: 9999px;
+}
+
+/* Brand gradient text matching the exact untouched DIM logo */
+.dim-gradient-text {
+  background: linear-gradient(135deg, #1432FF 0%, #8F12E6 52%, #F200A6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dim-gradient-bg {
+  background: linear-gradient(135deg, #1432FF 0%, #8F12E6 52%, #F200A6 100%);
+}
+
+/* Interactive editorial Swiss tile: stark white -> bold obsidian black on hover */
+.dim-tile {
+  background-color: #FFFFFF;
+  color: #09090B;
+  border: 1px solid #E4E4E7;
+  transition:
+    background-color 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dim-tile:hover,
+.dim-tile:active {
+  background-color: #09090B;
+  color: #FFFFFF;
+  border-color: #09090B;
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -18px rgba(20, 50, 255, 0.25), 0 12px 30px -14px rgba(242, 0, 166, 0.22);
+}
+
+@media (hover: none) {
+  .dim-tile:hover {
+    transform: none;
+  }
+  .dim-tile:active {
+    transform: scale(0.985);
+  }
+}
+
+/* Kinetic marquee */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 24s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbars on horizontal filter rails */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
