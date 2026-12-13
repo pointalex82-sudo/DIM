@@ -1,6 +1,5 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
-import fs from "fs";
-import path from "path";
+import { DIM_LOGO_JPG_BASE64 } from "./logoBytes";
 
 export interface RequestPdfPayload {
   reference: string;
@@ -112,29 +111,15 @@ export async function generateRequestPdf(
   const contentW = width - margin * 2;
   let cursorY = height - 48;
 
-  // Header: Official DIM Logo (untouched) + Agency Title + Ref Badge
-  try {
-    const logoPath = path.join(process.cwd(), "public", "brand", "logo-dim.jpg");
-    if (fs.existsSync(logoPath)) {
-      const logoBytes = fs.readFileSync(logoPath);
-      const logoImg = await pdfDoc.embedJpg(logoBytes);
-      page.drawImage(logoImg, {
-        x: margin,
-        y: cursorY - 46,
-        width: 50,
-        height: 50,
-      });
-    }
-  } catch {
-    // Fallback badge if logo missing
-    page.drawRectangle({
-      x: margin,
-      y: cursorY - 46,
-      width: 50,
-      height: 50,
-      color: ink,
-    });
-  }
+  // Header: Official DIM Logo (100% untouched JPEG bytes) + Agency Title + Ref Badge
+  const logoBytes = Buffer.from(DIM_LOGO_JPG_BASE64, "base64");
+  const logoImg = await pdfDoc.embedJpg(logoBytes);
+  page.drawImage(logoImg, {
+    x: margin,
+    y: cursorY - 46,
+    width: 50,
+    height: 50,
+  });
 
   page.drawText("DIGITAL INFLUENCE MARKETING", {
     x: margin + 64,
