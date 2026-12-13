@@ -11,17 +11,17 @@ interface BrandLogoProps {
 }
 
 const SIZE_MAP = {
-  sm: "w-9 h-9",
-  md: "w-11 h-11",
-  lg: "w-16 h-16",
-  xl: "w-28 h-28 sm:w-36 sm:h-36",
+  sm: "w-8 h-8 sm:w-9 sm:h-9",
+  md: "w-9 h-9 sm:w-11 sm:h-11",
+  lg: "w-12 h-12 sm:w-16 sm:h-16",
+  xl: "w-20 h-20 sm:w-32 sm:h-32",
 };
 
 const TEXT_MAP = {
-  sm: "text-xl",
-  md: "text-2xl",
-  lg: "text-3xl",
-  xl: "text-4xl",
+  sm: "text-lg sm:text-xl",
+  md: "text-lg sm:text-2xl",
+  lg: "text-2xl sm:text-3xl",
+  xl: "text-3xl sm:text-4xl",
 };
 
 export function BrandLogo({
@@ -31,12 +31,12 @@ export function BrandLogo({
   href = "/",
 }: BrandLogoProps) {
   const inner = (
-    <span className={`inline-flex items-center gap-3 select-none ${className}`}>
+    <span className={`inline-flex items-center gap-2.5 sm:gap-3 select-none ${className}`}>
       {/* Official DIM logo — preserved 100% untouched */}
       <img
         src="/brand/logo-dim.jpg"
         alt="DIM — Digital Influence Marketing"
-        className={`${SIZE_MAP[size]} aspect-square object-contain rounded-xl shrink-0 shadow-sm`}
+        className={`${SIZE_MAP[size]} aspect-square object-contain rounded-lg sm:rounded-xl shrink-0 shadow-sm`}
       />
       {variant !== "mark" && (
         <span
@@ -58,4 +58,3 @@ export function BrandLogo({
 }
 
 export default BrandLogo;
-

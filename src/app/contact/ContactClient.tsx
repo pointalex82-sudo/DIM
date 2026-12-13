@@ -10,9 +10,8 @@ import {
   FileDown,
   FileText,
   Mail,
-  Instagram,
-  Linkedin,
 } from "lucide-react";
+import { InstagramIcon, LinkedinIcon } from "@/components/SocialIcons";
 import { MotionReveal } from "@/components/MotionReveal";
 import { SITE_SETTINGS } from "@/data/dim-data";
 import {
@@ -125,121 +124,121 @@ export default function ContactClient({ settings, services }: ContactClientProps
   };
 
   return (
-    <div className="bg-white text-[#09090B] pt-28 sm:pt-32 pb-24">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+    <div className="bg-white text-[#09090B] pt-24 sm:pt-32 pb-16 sm:pb-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8">
         {/* Giant 1-word header */}
-        <MotionReveal className="pt-6 pb-10 border-b-2 border-dim-line flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <h1 className="font-display font-extrabold text-4xl sm:text-7xl tracking-[-0.045em] leading-[0.94] uppercase">
+        <MotionReveal className="pt-4 sm:pt-6 pb-6 sm:pb-10 border-b border-dim-line sm:border-b-2 flex items-end justify-between gap-4">
+          <h1 className="font-display font-extrabold text-3xl sm:text-7xl tracking-[-0.045em] leading-[0.94] uppercase">
             CONTACT<span className="dim-gradient-text">.</span>
           </h1>
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dim-surface font-heading font-bold text-sm uppercase tracking-wider text-[#09090B] self-start md:self-auto">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#25D366]" />
+          <span className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-dim-surface font-heading font-bold text-xs sm:text-sm uppercase tracking-wider text-[#09090B]">
+            <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#25D366]" />
             Réponse 24h
           </span>
         </MotionReveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-10 sm:pt-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 pt-7 sm:pt-12">
           {/* Left: Direct 1-Click Tiles + Socials */}
-          <div className="lg:col-span-5 flex flex-col gap-5">
+          <div className="lg:col-span-5 flex flex-col gap-3.5 sm:gap-5">
             <MotionReveal>
               <a
                 href={`https://wa.me/${whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="dim-tile group rounded-3xl p-7 flex items-center justify-between gap-4 overflow-hidden"
+                className="dim-tile group rounded-2xl sm:rounded-3xl p-4 sm:p-7 flex items-center justify-between gap-3 overflow-hidden"
               >
                 <div className="min-w-0">
-                  <span className="font-heading font-bold text-sm uppercase tracking-wider opacity-65">
+                  <span className="font-heading font-bold text-xs sm:text-sm uppercase tracking-wider opacity-65">
                     WhatsApp
                   </span>
-                  <p className="font-display font-extrabold text-xl sm:text-2xl mt-1">
+                  <p className="font-display font-extrabold text-lg sm:text-2xl mt-0.5 sm:mt-1">
                     {whatsappDisplay}
                   </p>
                 </div>
-                <div className="w-12 h-12 rounded-2xl bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-md">
-                  <MessageCircle className="w-6 h-6" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-md">
+                  <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
               </a>
             </MotionReveal>
 
-            <MotionReveal delay={0.05}>
-              <div className="rounded-3xl border-2 border-dim-line p-7 bg-white space-y-3">
-                <span className="font-heading font-bold text-sm uppercase tracking-wider text-ink-muted block">
+            <MotionReveal delay={0.04}>
+              <div className="rounded-2xl sm:rounded-3xl border border-dim-line sm:border-2 p-4 sm:p-7 bg-white space-y-2 sm:space-y-3">
+                <span className="font-heading font-bold text-xs sm:text-sm uppercase tracking-wider text-ink-muted block">
                   Téléphone
                 </span>
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-1 sm:gap-2">
                   <a
                     href="tel:+22879652929"
-                    className="group flex items-center justify-between py-2.5 px-3.5 -mx-3.5 rounded-2xl hover:bg-[#09090B] hover:text-white transition-colors"
+                    className="group flex items-center justify-between py-2 px-3 -mx-3 rounded-xl hover:bg-[#09090B] hover:text-white transition-colors"
                   >
-                    <span className="font-display font-extrabold text-xl sm:text-2xl">
+                    <span className="font-display font-extrabold text-base sm:text-2xl">
                       {primaryPhone}
                     </span>
-                    <ArrowUpRight className="w-5 h-5 shrink-0" />
+                    <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
                   </a>
                   <a
                     href="tel:+22896065418"
-                    className="group flex items-center justify-between py-2.5 px-3.5 -mx-3.5 rounded-2xl hover:bg-[#09090B] hover:text-white transition-colors"
+                    className="group flex items-center justify-between py-2 px-3 -mx-3 rounded-xl hover:bg-[#09090B] hover:text-white transition-colors"
                   >
-                    <span className="font-display font-extrabold text-xl sm:text-2xl">
+                    <span className="font-display font-extrabold text-base sm:text-2xl">
                       {secondaryPhone}
                     </span>
-                    <ArrowUpRight className="w-5 h-5 shrink-0" />
+                    <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
                   </a>
                 </div>
               </div>
             </MotionReveal>
 
-            <MotionReveal delay={0.1}>
+            <MotionReveal delay={0.08}>
               <a
                 href={`mailto:${emailDisplay}`}
-                className="dim-tile group rounded-3xl p-7 flex items-center justify-between gap-4 overflow-hidden"
+                className="dim-tile group rounded-2xl sm:rounded-3xl p-4 sm:p-7 flex items-center justify-between gap-3 overflow-hidden"
               >
                 <div className="min-w-0">
-                  <span className="font-heading font-bold text-sm uppercase tracking-wider opacity-65">
+                  <span className="font-heading font-bold text-xs sm:text-sm uppercase tracking-wider opacity-65">
                     Email
                   </span>
-                  <p className="font-display font-bold text-sm sm:text-lg mt-1 break-all sm:truncate">
+                  <p className="font-display font-bold text-sm sm:text-lg mt-0.5 sm:mt-1 break-all sm:truncate">
                     {emailDisplay}
                   </p>
                 </div>
-                <div className="w-11 h-11 rounded-full border-2 border-current/20 flex items-center justify-center shrink-0">
-                  <ArrowUpRight className="w-5 h-5" />
+                <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full border border-current/20 sm:border-2 flex items-center justify-center shrink-0">
+                  <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
               </a>
             </MotionReveal>
 
             {/* Social Media Equal Tiles (Instagram + LinkedIn) */}
-            <MotionReveal delay={0.14}>
-              <div className="grid grid-cols-2 auto-rows-fr gap-4">
+            <MotionReveal delay={0.12}>
+              <div className="grid grid-cols-2 auto-rows-fr gap-3 sm:gap-4">
                 <a
                   href={SITE_SETTINGS.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="dim-tile rounded-3xl p-6 flex items-center justify-between gap-3"
+                  className="dim-tile rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex items-center justify-between gap-2"
                 >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <Instagram className="w-5 h-5 shrink-0" />
-                    <span className="font-heading font-bold text-sm sm:text-base truncate">
+                  <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                    <InstagramIcon className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+                    <span className="font-heading font-bold text-xs sm:text-base truncate">
                       Instagram
                     </span>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 shrink-0" />
+                  <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 </a>
 
                 <a
                   href={SITE_SETTINGS.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="dim-tile rounded-3xl p-6 flex items-center justify-between gap-3"
+                  className="dim-tile rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex items-center justify-between gap-2"
                 >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <Linkedin className="w-5 h-5 shrink-0" />
-                    <span className="font-heading font-bold text-sm sm:text-base truncate">
+                  <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                    <LinkedinIcon className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+                    <span className="font-heading font-bold text-xs sm:text-base truncate">
                       LinkedIn
                     </span>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 shrink-0" />
+                  <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 </a>
               </div>
             </MotionReveal>
@@ -247,10 +246,10 @@ export default function ContactClient({ settings, services }: ContactClientProps
 
           {/* Right: Luxury Editorial Form Card + PDF Document Export */}
           <MotionReveal delay={0.08} className="lg:col-span-7">
-            <div className="rounded-[32px] border-2 border-[#E4E4E7] bg-white overflow-hidden shadow-[0_24px_60px_-24px_rgba(9,9,11,0.14)]">
-              <div className="h-2 w-full dim-gradient-bg" />
+            <div className="rounded-2xl sm:rounded-[32px] border sm:border-2 border-[#E4E4E7] bg-white overflow-hidden shadow-[0_20px_50px_-24px_rgba(9,9,11,0.14)]">
+              <div className="h-1.5 sm:h-2 w-full dim-gradient-bg" />
 
-              <div className="p-7 sm:p-10">
+              <div className="p-5 sm:p-10">
                 {generatedDoc ? (
                   <div className="py-8 text-center flex flex-col items-center">
                     <div className="w-20 h-20 rounded-3xl dim-gradient-bg text-white flex items-center justify-center mb-6 shadow-xl">

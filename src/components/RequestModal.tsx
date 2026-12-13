@@ -139,18 +139,18 @@ export function RequestModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-[#09090B]/75 backdrop-blur-md">
-      <div className="relative w-full max-w-xl my-auto bg-white rounded-[32px] overflow-hidden shadow-[0_32px_90px_-20px_rgba(0,0,0,0.45)] border border-[#E4E4E7] text-[#09090B]">
+    <div className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-6 overflow-y-auto bg-[#09090B]/75 backdrop-blur-md">
+      <div className="relative w-full max-w-xl my-auto bg-white rounded-3xl sm:rounded-[32px] overflow-hidden shadow-[0_32px_90px_-20px_rgba(0,0,0,0.45)] border border-[#E4E4E7] text-[#09090B]">
         {/* Top Signature Brand Gradient Strip */}
-        <div className="h-2 w-full dim-gradient-bg" />
+        <div className="h-1.5 sm:h-2 w-full dim-gradient-bg" />
 
-        <div className="p-6 sm:p-9">
+        <div className="p-5 sm:p-9">
           <button
             onClick={onClose}
             aria-label="Fermer"
-            className="absolute top-7 right-6 w-11 h-11 rounded-2xl border-2 border-[#E4E4E7] hover:border-[#09090B] hover:bg-[#09090B] hover:text-white flex items-center justify-center transition-all"
+            className="absolute top-5 sm:top-7 right-4 sm:right-6 w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl border border-[#E4E4E7] sm:border-2 hover:border-[#09090B] hover:bg-[#09090B] hover:text-white flex items-center justify-center transition-all"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
 
           {generatedDoc ? (

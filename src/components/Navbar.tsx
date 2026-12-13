@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
+import { SITE_SETTINGS } from "@/data/dim-data";
 
 const NAV_LINKS = [
   { href: "/services", label: "Services" },
@@ -33,14 +34,14 @@ export function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-white/95 backdrop-blur-xl border-b border-dim-line py-3.5 shadow-[0_6px_30px_-14px_rgba(9,9,11,0.12)]"
-          : "bg-white/85 backdrop-blur-md py-4 sm:py-5"
+          ? "bg-white/95 backdrop-blur-xl border-b border-dim-line py-2.5 lg:py-3.5 shadow-[0_6px_30px_-14px_rgba(9,9,11,0.12)]"
+          : "bg-white/90 backdrop-blur-md py-3 lg:py-5"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between gap-3">
         <BrandLogo variant="compact" size="md" />
 
-        {/* Desktop Floating Pill Dock — Bold, Spacious, Ultra-Legible */}
+        {/* Desktop Floating Pill Dock */}
         <nav className="hidden lg:flex items-center gap-1.5 p-1.5 rounded-full bg-[#F4F4F6] border border-[#E4E4E7]">
           {NAV_LINKS.map((link) => {
             const active =
@@ -64,7 +65,7 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Direct 1-click CTA */}
+        {/* Desktop CTA */}
         <div className="hidden lg:flex items-center">
           <Link
             href="/contact"
@@ -75,19 +76,29 @@ export function Navbar() {
           </Link>
         </div>
 
-        {/* Mobile / Tablet Toggle */}
-        <button
-          onClick={() => setOpen(!open)}
-          aria-label="Menu"
-          className="lg:hidden w-12 h-12 rounded-2xl border-2 border-[#09090B] bg-white flex items-center justify-center text-[#09090B] active:bg-[#09090B] active:text-white transition-colors"
-        >
-          {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        {/* Mobile Compact Actions */}
+        <div className="flex lg:hidden items-center gap-2">
+          <Link
+            href="/contact"
+            className="px-3.5 py-2 rounded-full bg-[#09090B] text-white font-heading font-bold text-xs tracking-tight inline-flex items-center gap-1"
+          >
+            <span>Démarrer</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </Link>
+
+          <button
+            onClick={() => setOpen(!open)}
+            aria-label="Menu"
+            className="w-9 h-9 rounded-xl border border-[#09090B]/20 bg-white flex items-center justify-center text-[#09090B] active:bg-[#09090B] active:text-white transition-colors"
+          >
+            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Full-Impact Drawer */}
+      {/* Sleek Compact Mobile Drawer */}
       {open && (
-        <div className="lg:hidden bg-white border-b-2 border-[#09090B]/10 px-5 pt-4 pb-8 shadow-2xl">
+        <div className="lg:hidden bg-white border-b border-dim-line px-4 pt-2 pb-6 shadow-2xl">
           <div className="flex flex-col divide-y divide-dim-line">
             {NAV_LINKS.map((link) => {
               const active = pathname?.startsWith(link.href);
@@ -95,35 +106,33 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`py-4 flex items-center justify-between font-display text-2xl font-extrabold tracking-tight ${
+                  className={`py-3 flex items-center justify-between font-display text-lg font-extrabold tracking-tight ${
                     active ? "dim-gradient-text" : "text-[#09090B]"
                   }`}
                 >
                   <span>{link.label}</span>
-                  <span className="w-10 h-10 rounded-full border-2 border-[#09090B]/15 flex items-center justify-center">
-                    <ArrowUpRight className="w-5 h-5 text-[#09090B]" />
-                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-[#09090B]/60" />
                 </Link>
               );
             })}
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-3">
+          <div className="mt-4 grid grid-cols-2 gap-2.5">
             <Link
               href="/contact"
-              className="py-4 rounded-2xl bg-[#09090B] text-white font-heading font-bold text-base flex items-center justify-center gap-1.5"
+              className="py-3 rounded-xl bg-[#09090B] text-white font-heading font-bold text-sm flex items-center justify-center gap-1.5"
             >
               <span>Démarrer</span>
-              <ArrowUpRight className="w-5 h-5" />
+              <ArrowUpRight className="w-4 h-4" />
             </Link>
             <a
-              href="https://wa.me/22896065418"
+              href={`https://wa.me/${SITE_SETTINGS.whatsappDigits}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="py-4 rounded-2xl bg-[#25D366] text-white font-heading font-bold text-base flex items-center justify-center gap-1.5"
+              className="py-3 rounded-xl bg-[#25D366] text-white font-heading font-bold text-sm flex items-center justify-center gap-1.5"
             >
               <span>WhatsApp</span>
-              <ArrowUpRight className="w-5 h-5" />
+              <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>
         </div>

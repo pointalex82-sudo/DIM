@@ -4,17 +4,18 @@ import ServiceDetailClient from "./ServiceDetailClient";
 import { SERVICES } from "@/data/dim-data";
 
 interface PageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
 }
 
-export function generateMetadata({ params }: PageProps) {
-  const service = SERVICES.find((s) => s.slug === params.slug);
+export async function generateMetadata({ params }: PageProps) {
+  const { slug } = await params;
+  const service = SERVICES.find((s) => s.slug === slug);
   if (!service) return { title: "Prestation non trouvée | DIM" };
 
   return {
@@ -23,8 +24,9 @@ export function generateMetadata({ params }: PageProps) {
   };
 }
 
-export default function ServiceDetailPage({ params }: PageProps) {
-  const service = SERVICES.find((s) => s.slug === params.slug);
+export default async function ServiceDetailPage({ params }: PageProps) {
+  const { slug } = await params;
+  const service = SERVICES.find((s) => s.slug === slug);
   if (!service) notFound();
 
   const allServices = SERVICES.map((s) => ({
