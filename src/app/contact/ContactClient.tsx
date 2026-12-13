@@ -307,7 +307,7 @@ export default function ContactClient({ settings, services }: ContactClientProps
                   <div>
                     <div className="flex items-center gap-4 mb-8">
                       <img
-                        src="/brand/logo-dim.jpg"
+                        src="/brand/icon-dim.jpg"
                         alt="DIM"
                         className="w-12 h-12 aspect-square object-contain rounded-xl shadow-sm shrink-0"
                       />

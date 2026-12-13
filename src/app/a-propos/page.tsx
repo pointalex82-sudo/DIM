@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { MotionReveal } from "@/components/MotionReveal";
 import { AboutScene } from "@/components/SceneIllustration";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export const metadata = {
   title: "DIM — À Propos",
@@ -24,11 +25,9 @@ export default function AboutPage() {
         <MotionReveal className="pb-12 sm:pb-16 border-b border-dim-line">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7">
-              <img
-                src="/brand/logo-dim.jpg"
-                alt="DIM — Digital Influence Marketing"
-                className="w-16 h-16 sm:w-20 sm:h-20 aspect-square object-contain rounded-2xl shadow-md mb-7"
-              />
+              <div className="mb-6">
+                <BrandLogo size="lg" href={null} />
+              </div>
 
               <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl tracking-[-0.035em] leading-[1.0] uppercase">
                 VISER.<br />

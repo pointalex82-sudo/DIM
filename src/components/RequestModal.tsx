@@ -210,10 +210,10 @@ export function RequestModal({
             </div>
           ) : (
             <div>
-              {/* Header with untouched official DIM Logo */}
+              {/* Header with untouched official DIM Icon */}
               <div className="flex items-center gap-4 pr-12 mb-7">
                 <img
-                  src="/brand/logo-dim.jpg"
+                  src="/brand/icon-dim.jpg"
                   alt="DIM"
                   className="w-12 h-12 aspect-square object-contain rounded-xl shadow-sm shrink-0"
                 />

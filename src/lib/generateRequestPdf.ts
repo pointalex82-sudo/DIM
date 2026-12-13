@@ -1,5 +1,5 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
-import { DIM_LOGO_JPG_BASE64 } from "./logoBytes";
+import { DIM_LOGO_PNG_BASE64 } from "./logoBytes";
 
 export interface RequestPdfPayload {
   reference: string;
@@ -111,27 +111,22 @@ export async function generateRequestPdf(
   const contentW = width - margin * 2;
   let cursorY = height - 48;
 
-  // Header: Official DIM Logo (100% untouched JPEG bytes, clean Uint8Array with byteOffset=0)
-  const logoBytes = Uint8Array.from(Buffer.from(DIM_LOGO_JPG_BASE64, "base64"));
-  const logoImg = await pdfDoc.embedJpg(logoBytes);
+  // Header: Official DIM Logo (100% untouched PNG bytes, clean Uint8Array with byteOffset=0)
+  const logoBytes = Uint8Array.from(Buffer.from(DIM_LOGO_PNG_BASE64, "base64"));
+  const logoImg = await pdfDoc.embedPng(logoBytes);
+  // Visible graphic sits at x=[18.1%..81.7%], y=[36.7%..64.5%] inside the untouched 1024x1024 PNG
+  const logoDrawSize = 166;
   page.drawImage(logoImg, {
-    x: margin,
-    y: cursorY - 46,
-    width: 50,
-    height: 50,
+    x: margin - 30,
+    y: cursorY - 106,
+    width: logoDrawSize,
+    height: logoDrawSize,
   });
 
-  page.drawText("DIGITAL INFLUENCE MARKETING", {
-    x: margin + 64,
-    y: cursorY - 14,
-    size: 13,
-    font: fontBold,
-    color: ink,
-  });
   page.drawText("FICHE DEMANDE PROJET", {
-    x: margin + 64,
-    y: cursorY - 32,
-    size: 10,
+    x: margin + 120,
+    y: cursorY - 26,
+    size: 10.5,
     font: fontBold,
     color: dimPink,
   });

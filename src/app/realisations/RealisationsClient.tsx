@@ -164,7 +164,7 @@ export default function RealisationsClient({
 
               <div className="relative z-10 flex items-center gap-4">
                 <img
-                  src="/brand/logo-dim.jpg"
+                  src="/brand/icon-dim.jpg"
                   alt="DIM"
                   className="w-11 h-11 sm:w-12 sm:h-12 aspect-square object-contain rounded-xl shrink-0"
                 />

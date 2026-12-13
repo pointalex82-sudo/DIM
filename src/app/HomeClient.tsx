@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { RequestModal } from "@/components/RequestModal";
 import { MotionReveal } from "@/components/MotionReveal";
+import { BrandLogo } from "@/components/BrandLogo";
 import {
   OfferIllustration,
   getServiceIllustration,
@@ -80,16 +81,9 @@ export default function HomeClient({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="flex items-center gap-3 mb-7 sm:mb-9"
+              className="mb-6 sm:mb-8"
             >
-              <img
-                src="/brand/logo-dim.jpg"
-                alt="DIM — Digital Influence Marketing"
-                className="w-11 h-11 sm:w-13 sm:h-13 aspect-square object-contain rounded-xl shadow-md shrink-0"
-              />
-              <span className="font-heading font-bold text-[11px] sm:text-xs uppercase tracking-[0.2em] text-ink-muted">
-                DIGITAL INFLUENCE MARKETING
-              </span>
+              <BrandLogo size="lg" href={null} />
             </motion.div>
 
             <motion.h1
@@ -246,7 +240,7 @@ export default function HomeClient({
 
             <div className="relative z-10 flex items-center gap-4">
               <img
-                src="/brand/logo-dim.jpg"
+                src="/brand/icon-dim.jpg"
                 alt="DIM"
                 className="w-11 h-11 sm:w-12 sm:h-12 aspect-square object-contain rounded-xl shrink-0"
               />

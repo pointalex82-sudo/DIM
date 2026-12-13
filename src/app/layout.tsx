@@ -15,8 +15,8 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_APP_URL || "https://digitalinfluencemarketing.com"
   ),
   icons: {
-    icon: "/brand/logo-dim.jpg",
-    apple: "/brand/logo-dim.jpg",
+    icon: "/brand/icon-dim.jpg",
+    apple: "/brand/icon-dim.jpg",
   },
   openGraph: {
     type: "website",
