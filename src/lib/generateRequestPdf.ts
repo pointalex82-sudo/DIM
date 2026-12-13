@@ -111,8 +111,8 @@ export async function generateRequestPdf(
   const contentW = width - margin * 2;
   let cursorY = height - 48;
 
-  // Header: Official DIM Logo (100% untouched JPEG bytes) + Agency Title + Ref Badge
-  const logoBytes = Buffer.from(DIM_LOGO_JPG_BASE64, "base64");
+  // Header: Official DIM Logo (100% untouched JPEG bytes, clean Uint8Array with byteOffset=0)
+  const logoBytes = Uint8Array.from(Buffer.from(DIM_LOGO_JPG_BASE64, "base64"));
   const logoImg = await pdfDoc.embedJpg(logoBytes);
   page.drawImage(logoImg, {
     x: margin,
