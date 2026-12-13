@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from "react";
 import {
   X,
-  ArrowUpRight,
   Check,
   MessageCircle,
   AlertCircle,
@@ -53,7 +52,7 @@ export function RequestModal({
   const [serviceId, setServiceId] = useState(initialServiceId);
   const [serviceName, setServiceName] = useState(initialServiceName);
   const [needDesc, setNeedDesc] = useState("");
-  const [website, setWebsite] = useState(""); // invisible honeypot
+  const [website, setWebsite] = useState("");
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -81,7 +80,7 @@ export function RequestModal({
     setError(null);
 
     if (!fullName.trim() || !email.trim() || !phone.trim() || !needDesc.trim()) {
-      setError("Champs requis manquants.");
+      setError("Veuillez remplir les champs requis.");
       return;
     }
 
@@ -139,103 +138,98 @@ export function RequestModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-6 overflow-y-auto bg-[#09090B]/75 backdrop-blur-md">
-      <div className="relative w-full max-w-xl my-auto bg-white rounded-3xl sm:rounded-[32px] overflow-hidden shadow-[0_32px_90px_-20px_rgba(0,0,0,0.45)] border border-[#E4E4E7] text-[#09090B]">
-        {/* Top Signature Brand Gradient Strip */}
-        <div className="h-1.5 sm:h-2 w-full dim-gradient-bg" />
+    <div className="fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/50 backdrop-blur-md">
+      <div className="relative w-full max-w-lg my-auto bg-white rounded-3xl overflow-hidden shadow-2xl border border-black/[0.06] text-[#1D1D1F]">
+        <div className="h-1.5 w-full dim-gradient-bg" />
 
-        <div className="p-5 sm:p-9">
+        <div className="p-6 sm:p-8">
           <button
             onClick={onClose}
             aria-label="Fermer"
-            className="absolute top-5 sm:top-7 right-4 sm:right-6 w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl border border-[#E4E4E7] sm:border-2 hover:border-[#09090B] hover:bg-[#09090B] hover:text-white flex items-center justify-center transition-all"
+            className="absolute top-5 right-5 w-9 h-9 rounded-full bg-[#F5F5F7] hover:bg-[#1D1D1F] hover:text-white flex items-center justify-center transition-colors"
           >
-            <X className="w-4 h-4 sm:w-5 sm:h-5" />
+            <X className="w-4 h-4" />
           </button>
 
           {generatedDoc ? (
-            <div className="py-6 text-center flex flex-col items-center">
-              <div className="w-16 h-16 rounded-2xl dim-gradient-bg text-white flex items-center justify-center mb-5 shadow-xl">
-                <Check className="w-9 h-9 stroke-[3]" />
+            <div className="py-5 text-center flex flex-col items-center">
+              <div className="w-14 h-14 rounded-2xl dim-gradient-bg text-white flex items-center justify-center mb-4 shadow-lg">
+                <Check className="w-7 h-7 stroke-[3]" />
               </div>
 
-              <h3 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-[#09090B]">
-                FICHE PRÊTE<span className="dim-gradient-text">.</span>
+              <h3 className="font-display font-semibold text-2xl tracking-[-0.025em]">
+                Votre fiche projet est prête.
               </h3>
 
-              {/* Styled PDF Document Preview Pill */}
-              <div className="mt-4 inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-dim-surface border border-dim-line text-sm font-heading font-bold text-[#09090B]">
+              <div className="mt-3.5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5F5F7] text-xs sm:text-sm font-medium">
                 <FileText className="w-4 h-4 text-dim-pink shrink-0" />
-                <span className="truncate max-w-[240px] sm:max-w-[320px]">
+                <span className="truncate max-w-[230px] sm:max-w-[300px]">
                   {generatedDoc.fileName}
                 </span>
               </div>
 
               {generatedDoc.emailSent && (
-                <p className="mt-2.5 text-xs font-heading font-bold uppercase tracking-wider text-emerald-600">
+                <p className="mt-2 text-xs font-medium text-emerald-600">
                   Copie envoyée à {SITE_SETTINGS.email}
                 </p>
               )}
 
-              <div className="mt-7 w-full space-y-3">
+              <div className="mt-6 w-full space-y-2.5">
                 <button
                   onClick={handleWhatsAppSend}
-                  className="w-full py-4 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-heading font-bold text-base sm:text-lg flex items-center justify-center gap-2.5 shadow-lg transition-all"
+                  className="w-full py-3.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white text-sm sm:text-base font-medium flex items-center justify-center gap-2 transition-colors"
                 >
-                  <MessageCircle className="w-5 h-5" />
+                  <MessageCircle className="w-4 h-4" />
                   <span>Envoyer sur WhatsApp</span>
-                  <ArrowUpRight className="w-5 h-5" />
                 </button>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-2.5">
                   <button
                     onClick={handleMailSend}
-                    className="w-full py-3.5 rounded-2xl bg-[#09090B] hover:dim-gradient-bg text-white font-heading font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all"
+                    className="w-full py-3 rounded-full bg-[#1D1D1F] hover:opacity-90 text-white text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition-opacity"
                   >
                     <Mail className="w-4 h-4" />
-                    <span>Envoyer par Mail</span>
+                    <span>Par Mail</span>
                   </button>
 
                   <button
                     onClick={() =>
                       downloadPdfFile(generatedDoc.pdfBase64, generatedDoc.fileName)
                     }
-                    className="w-full py-3.5 rounded-2xl border-2 border-[#09090B] text-[#09090B] hover:bg-[#09090B] hover:text-white font-heading font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all"
+                    className="w-full py-3 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F] text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition-colors"
                   >
                     <FileDown className="w-4 h-4" />
-                    <span>Télécharger PDF</span>
+                    <span>PDF</span>
                   </button>
                 </div>
               </div>
             </div>
           ) : (
             <div>
-              {/* Header with untouched official DIM Logo */}
-              <div className="flex items-center gap-4 pr-12 mb-7">
+              <div className="flex items-center gap-3 pr-10 mb-6">
                 <img
                   src="/brand/logo-dim.jpg"
                   alt="DIM"
-                  className="w-12 h-12 aspect-square object-contain rounded-xl shadow-sm shrink-0"
+                  className="w-10 h-10 aspect-square object-contain rounded-xl shrink-0"
                 />
                 <div className="min-w-0">
-                  <span className="block font-heading font-bold text-xs uppercase tracking-[0.16em] dim-gradient-text truncate">
-                    {serviceName || "NOUVEAU PROJET"}
+                  <span className="block text-xs font-semibold dim-gradient-text truncate">
+                    {serviceName || "Nouveau projet"}
                   </span>
-                  <h3 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-[#09090B] leading-tight">
-                    DÉMARRER<span className="dim-gradient-text">.</span>
+                  <h3 className="font-display font-semibold text-xl sm:text-2xl tracking-[-0.02em]">
+                    Démarrer votre projet
                   </h3>
                 </div>
               </div>
 
               {error && (
-                <div className="mb-5 px-4 py-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-bold flex items-center gap-2.5">
-                  <AlertCircle className="w-5 h-5 shrink-0" />
+                <div className="mb-4 px-4 py-3 rounded-2xl bg-rose-50 text-rose-700 text-sm font-medium flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{error}</span>
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-4">
-                {/* Invisible anti-spam honeypot */}
+              <form onSubmit={handleSubmit} className="space-y-3.5">
                 <input
                   type="text"
                   name="website"
@@ -249,7 +243,7 @@ export function RequestModal({
 
                 {availableServices.length > 0 && (
                   <div>
-                    <label className="block font-heading font-bold text-xs uppercase tracking-[0.14em] text-[#09090B] mb-2">
+                    <label className="block text-xs font-medium text-[#6E6E73] mb-1">
                       Prestation
                     </label>
                     <div className="relative">
@@ -262,23 +256,23 @@ export function RequestModal({
                           );
                           if (found) setServiceName(found.title);
                         }}
-                        className="w-full appearance-none px-4 py-3.5 pr-11 rounded-2xl bg-[#FAFAFB] border-2 border-[#E4E4E7] hover:border-[#09090B]/40 focus:border-[#09090B] focus:bg-white text-[#09090B] font-heading font-bold text-base focus:outline-none transition-all"
+                        className="w-full appearance-none px-4 py-3 pr-10 rounded-2xl bg-[#F5F5F7] border border-transparent focus:border-[#1D1D1F] focus:bg-white text-[#1D1D1F] font-medium text-base focus:outline-none transition-all"
                       >
-                        <option value="">Sélectionner une prestation</option>
+                        <option value="">Choisir une prestation</option>
                         {availableServices.map((s) => (
                           <option key={s.id} value={s.id}>
                             {s.title}
                           </option>
                         ))}
                       </select>
-                      <ChevronDown className="w-5 h-5 text-[#09090B] absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <ChevronDown className="w-4 h-4 text-[#6E6E73] absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                     </div>
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block font-heading font-bold text-xs uppercase tracking-[0.14em] text-[#09090B] mb-2">
+                    <label className="block text-xs font-medium text-[#6E6E73] mb-1">
                       Nom *
                     </label>
                     <input
@@ -287,11 +281,11 @@ export function RequestModal({
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Votre nom"
-                      className="w-full px-4 py-3.5 rounded-2xl bg-[#FAFAFB] border-2 border-[#E4E4E7] hover:border-[#09090B]/40 focus:border-[#09090B] focus:bg-white text-[#09090B] placeholder:text-[#71717A] font-medium text-base focus:outline-none transition-all"
+                      className="w-full px-4 py-3 rounded-2xl bg-[#F5F5F7] border border-transparent focus:border-[#1D1D1F] focus:bg-white text-[#1D1D1F] placeholder:text-[#86868B] text-base focus:outline-none transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block font-heading font-bold text-xs uppercase tracking-[0.14em] text-[#09090B] mb-2">
+                    <label className="block text-xs font-medium text-[#6E6E73] mb-1">
                       Entreprise
                     </label>
                     <input
@@ -299,14 +293,14 @@ export function RequestModal({
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
                       placeholder="Optionnel"
-                      className="w-full px-4 py-3.5 rounded-2xl bg-[#FAFAFB] border-2 border-[#E4E4E7] hover:border-[#09090B]/40 focus:border-[#09090B] focus:bg-white text-[#09090B] placeholder:text-[#71717A] font-medium text-base focus:outline-none transition-all"
+                      className="w-full px-4 py-3 rounded-2xl bg-[#F5F5F7] border border-transparent focus:border-[#1D1D1F] focus:bg-white text-[#1D1D1F] placeholder:text-[#86868B] text-base focus:outline-none transition-all"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block font-heading font-bold text-xs uppercase tracking-[0.14em] text-[#09090B] mb-2">
+                    <label className="block text-xs font-medium text-[#6E6E73] mb-1">
                       Email *
                     </label>
                     <input
@@ -315,11 +309,11 @@ export function RequestModal({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="nom@email.com"
-                      className="w-full px-4 py-3.5 rounded-2xl bg-[#FAFAFB] border-2 border-[#E4E4E7] hover:border-[#09090B]/40 focus:border-[#09090B] focus:bg-white text-[#09090B] placeholder:text-[#71717A] font-medium text-base focus:outline-none transition-all"
+                      className="w-full px-4 py-3 rounded-2xl bg-[#F5F5F7] border border-transparent focus:border-[#1D1D1F] focus:bg-white text-[#1D1D1F] placeholder:text-[#86868B] text-base focus:outline-none transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block font-heading font-bold text-xs uppercase tracking-[0.14em] text-[#09090B] mb-2">
+                    <label className="block text-xs font-medium text-[#6E6E73] mb-1">
                       WhatsApp *
                     </label>
                     <input
@@ -328,35 +322,32 @@ export function RequestModal({
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+228 ..."
-                      className="w-full px-4 py-3.5 rounded-2xl bg-[#FAFAFB] border-2 border-[#E4E4E7] hover:border-[#09090B]/40 focus:border-[#09090B] focus:bg-white text-[#09090B] placeholder:text-[#71717A] font-medium text-base focus:outline-none transition-all"
+                      className="w-full px-4 py-3 rounded-2xl bg-[#F5F5F7] border border-transparent focus:border-[#1D1D1F] focus:bg-white text-[#1D1D1F] placeholder:text-[#86868B] text-base focus:outline-none transition-all"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block font-heading font-bold text-xs uppercase tracking-[0.14em] text-[#09090B] mb-2">
-                    Objectif *
+                  <label className="block text-xs font-medium text-[#6E6E73] mb-1">
+                    Votre besoin *
                   </label>
                   <textarea
                     required
                     rows={3}
                     value={needDesc}
                     onChange={(e) => setNeedDesc(e.target.value)}
-                    placeholder="Site web, Ads, Coaching..."
-                    className="w-full px-4 py-3.5 rounded-2xl bg-[#FAFAFB] border-2 border-[#E4E4E7] hover:border-[#09090B]/40 focus:border-[#09090B] focus:bg-white text-[#09090B] placeholder:text-[#71717A] font-medium text-base focus:outline-none transition-all resize-none"
+                    placeholder="Site web, Acquisition, Coaching..."
+                    className="w-full px-4 py-3 rounded-2xl bg-[#F5F5F7] border border-transparent focus:border-[#1D1D1F] focus:bg-white text-[#1D1D1F] placeholder:text-[#86868B] text-base focus:outline-none transition-all resize-none"
                   />
                 </div>
 
-                <div className="pt-2">
+                <div className="pt-1">
                   <button
                     type="submit"
                     disabled={loading}
-                    className="group w-full py-4 rounded-2xl bg-[#09090B] hover:dim-gradient-bg text-white font-heading font-bold text-base sm:text-lg flex items-center justify-center gap-2 shadow-lg transition-all duration-300 disabled:opacity-50"
+                    className="w-full py-3.5 rounded-full bg-[#1D1D1F] hover:opacity-90 text-white text-sm sm:text-base font-medium transition-opacity disabled:opacity-50"
                   >
-                    <span>{loading ? "Génération de la fiche..." : "Générer ma fiche & Envoyer"}</span>
-                    {!loading && (
-                      <ArrowUpRight className="w-5 h-5 stroke-[2.5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    )}
+                    {loading ? "Génération de la fiche..." : "Générer ma fiche PDF"}
                   </button>
                 </div>
               </form>

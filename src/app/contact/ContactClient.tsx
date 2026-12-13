@@ -39,7 +39,7 @@ export default function ContactClient({ settings, services }: ContactClientProps
   const [phone, setPhone] = useState("");
   const [serviceId, setServiceId] = useState("");
   const [needDesc, setNeedDesc] = useState("");
-  const [website, setWebsite] = useState(""); // invisible honeypot
+  const [website, setWebsite] = useState("");
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -66,7 +66,7 @@ export default function ContactClient({ settings, services }: ContactClientProps
     setError(null);
 
     if (!fullName.trim() || !email.trim() || !phone.trim() || !needDesc.trim()) {
-      setError("Champs requis manquants.");
+      setError("Veuillez remplir les champs requis.");
       return;
     }
 
@@ -124,66 +124,62 @@ export default function ContactClient({ settings, services }: ContactClientProps
   };
 
   return (
-    <div className="bg-white text-[#09090B] pt-24 sm:pt-32 pb-16 sm:pb-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        {/* Giant 1-word header */}
-        <MotionReveal className="pt-4 sm:pt-6 pb-6 sm:pb-10 border-b border-dim-line sm:border-b-2 flex items-end justify-between gap-4">
-          <h1 className="font-display font-extrabold text-3xl sm:text-7xl tracking-[-0.045em] leading-[0.94] uppercase">
-            CONTACT<span className="dim-gradient-text">.</span>
+    <div className="bg-white text-[#1D1D1F] pt-28 sm:pt-36 pb-24 sm:pb-32">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        {/* Calm Header */}
+        <MotionReveal className="max-w-2xl mb-12 sm:mb-16">
+          <p className="text-xs sm:text-sm font-semibold dim-gradient-text mb-2">
+            Contact
+          </p>
+          <h1 className="font-display font-semibold text-3xl sm:text-5xl tracking-[-0.035em] leading-[1.08] text-[#1D1D1F]">
+            Parlons de votre projet.
           </h1>
-          <span className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-dim-surface font-heading font-bold text-xs sm:text-sm uppercase tracking-wider text-[#09090B]">
-            <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#25D366]" />
-            Réponse 24h
-          </span>
+          <p className="mt-4 text-base sm:text-lg text-[#6E6E73]">
+            Réponse rapide sous 24h, sur WhatsApp ou par e-mail.
+          </p>
         </MotionReveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 pt-7 sm:pt-12">
-          {/* Left: Direct 1-Click Tiles + Socials */}
-          <div className="lg:col-span-5 flex flex-col gap-3.5 sm:gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10">
+          {/* Left: Clean Contact Cards */}
+          <div className="lg:col-span-5 flex flex-col gap-4">
             <MotionReveal>
               <a
                 href={`https://wa.me/${whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="dim-tile group rounded-2xl sm:rounded-3xl p-4 sm:p-7 flex items-center justify-between gap-3 overflow-hidden"
+                className="studio-card rounded-2xl sm:rounded-3xl p-6 flex items-center justify-between gap-4"
               >
-                <div className="min-w-0">
-                  <span className="font-heading font-bold text-xs sm:text-sm uppercase tracking-wider opacity-65">
-                    WhatsApp
-                  </span>
-                  <p className="font-display font-extrabold text-lg sm:text-2xl mt-0.5 sm:mt-1">
+                <div>
+                  <span className="text-xs font-medium text-[#6E6E73]">WhatsApp</span>
+                  <p className="font-display font-semibold text-lg sm:text-xl text-[#1D1D1F] mt-0.5">
                     {whatsappDisplay}
                   </p>
                 </div>
-                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-md">
-                  <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6" />
+                <div className="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0">
+                  <MessageCircle className="w-5 h-5" />
                 </div>
               </a>
             </MotionReveal>
 
             <MotionReveal delay={0.04}>
-              <div className="rounded-2xl sm:rounded-3xl border border-dim-line sm:border-2 p-4 sm:p-7 bg-white space-y-2 sm:space-y-3">
-                <span className="font-heading font-bold text-xs sm:text-sm uppercase tracking-wider text-ink-muted block">
+              <div className="rounded-2xl sm:rounded-3xl bg-[#F5F5F7] p-6 space-y-2.5">
+                <span className="text-xs font-medium text-[#6E6E73] block">
                   Téléphone
                 </span>
-                <div className="flex flex-col gap-1 sm:gap-2">
+                <div className="flex flex-col gap-1.5">
                   <a
                     href="tel:+22879652929"
-                    className="group flex items-center justify-between py-2 px-3 -mx-3 rounded-xl hover:bg-[#09090B] hover:text-white transition-colors"
+                    className="flex items-center justify-between py-1.5 font-display font-semibold text-base sm:text-lg text-[#1D1D1F] hover:text-[#1432FF] transition-colors"
                   >
-                    <span className="font-display font-extrabold text-base sm:text-2xl">
-                      {primaryPhone}
-                    </span>
-                    <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+                    <span>{primaryPhone}</span>
+                    <ArrowUpRight className="w-4 h-4 text-[#86868B]" />
                   </a>
                   <a
                     href="tel:+22896065418"
-                    className="group flex items-center justify-between py-2 px-3 -mx-3 rounded-xl hover:bg-[#09090B] hover:text-white transition-colors"
+                    className="flex items-center justify-between py-1.5 font-display font-semibold text-base sm:text-lg text-[#1D1D1F] hover:text-[#1432FF] transition-colors"
                   >
-                    <span className="font-display font-extrabold text-base sm:text-2xl">
-                      {secondaryPhone}
-                    </span>
-                    <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+                    <span>{secondaryPhone}</span>
+                    <ArrowUpRight className="w-4 h-4 text-[#86868B]" />
                   </a>
                 </div>
               </div>
@@ -192,100 +188,90 @@ export default function ContactClient({ settings, services }: ContactClientProps
             <MotionReveal delay={0.08}>
               <a
                 href={`mailto:${emailDisplay}`}
-                className="dim-tile group rounded-2xl sm:rounded-3xl p-4 sm:p-7 flex items-center justify-between gap-3 overflow-hidden"
+                className="studio-card rounded-2xl sm:rounded-3xl p-6 flex items-center justify-between gap-3"
               >
                 <div className="min-w-0">
-                  <span className="font-heading font-bold text-xs sm:text-sm uppercase tracking-wider opacity-65">
-                    Email
-                  </span>
-                  <p className="font-display font-bold text-sm sm:text-lg mt-0.5 sm:mt-1 break-all sm:truncate">
+                  <span className="text-xs font-medium text-[#6E6E73]">Email</span>
+                  <p className="font-display font-semibold text-sm sm:text-base text-[#1D1D1F] mt-0.5 break-all">
                     {emailDisplay}
                   </p>
                 </div>
-                <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full border border-current/20 sm:border-2 flex items-center justify-center shrink-0">
-                  <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
-                </div>
+                <ArrowUpRight className="w-4 h-4 text-[#86868B] shrink-0" />
               </a>
             </MotionReveal>
 
-            {/* Social Media Equal Tiles (Instagram + LinkedIn) */}
             <MotionReveal delay={0.12}>
-              <div className="grid grid-cols-2 auto-rows-fr gap-3 sm:gap-4">
+              <div className="grid grid-cols-2 gap-4">
                 <a
                   href={SITE_SETTINGS.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="dim-tile rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex items-center justify-between gap-2"
+                  className="studio-card rounded-2xl sm:rounded-3xl p-5 flex items-center justify-between gap-2"
                 >
-                  <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                    <InstagramIcon className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-                    <span className="font-heading font-bold text-xs sm:text-base truncate">
-                      Instagram
-                    </span>
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <InstagramIcon className="w-4 h-4 shrink-0" />
+                    <span className="text-sm font-medium truncate">Instagram</span>
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                  <ArrowUpRight className="w-4 h-4 text-[#86868B] shrink-0" />
                 </a>
 
                 <a
                   href={SITE_SETTINGS.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="dim-tile rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex items-center justify-between gap-2"
+                  className="studio-card rounded-2xl sm:rounded-3xl p-5 flex items-center justify-between gap-2"
                 >
-                  <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                    <LinkedinIcon className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-                    <span className="font-heading font-bold text-xs sm:text-base truncate">
-                      LinkedIn
-                    </span>
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <LinkedinIcon className="w-4 h-4 shrink-0" />
+                    <span className="text-sm font-medium truncate">LinkedIn</span>
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                  <ArrowUpRight className="w-4 h-4 text-[#86868B] shrink-0" />
                 </a>
               </div>
             </MotionReveal>
           </div>
 
-          {/* Right: Luxury Editorial Form Card + PDF Document Export */}
-          <MotionReveal delay={0.08} className="lg:col-span-7">
-            <div className="rounded-2xl sm:rounded-[32px] border sm:border-2 border-[#E4E4E7] bg-white overflow-hidden shadow-[0_20px_50px_-24px_rgba(9,9,11,0.14)]">
-              <div className="h-1.5 sm:h-2 w-full dim-gradient-bg" />
+          {/* Right: Clean Apple Form Card + PDF Export */}
+          <MotionReveal delay={0.06} className="lg:col-span-7">
+            <div className="rounded-3xl border border-[#E8E8ED] bg-white overflow-hidden shadow-[0_18px_50px_-24px_rgba(0,0,0,0.08)]">
+              <div className="h-1.5 w-full dim-gradient-bg" />
 
-              <div className="p-5 sm:p-10">
+              <div className="p-6 sm:p-10">
                 {generatedDoc ? (
-                  <div className="py-8 text-center flex flex-col items-center">
-                    <div className="w-20 h-20 rounded-3xl dim-gradient-bg text-white flex items-center justify-center mb-6 shadow-xl">
-                      <Check className="w-10 h-10 stroke-[3]" />
+                  <div className="py-6 text-center flex flex-col items-center">
+                    <div className="w-16 h-16 rounded-2xl dim-gradient-bg text-white flex items-center justify-center mb-5 shadow-lg">
+                      <Check className="w-8 h-8 stroke-[3]" />
                     </div>
-                    <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight">
-                      FICHE PRÊTE<span className="dim-gradient-text">.</span>
+                    <h2 className="font-display font-semibold text-2xl sm:text-3xl tracking-[-0.025em]">
+                      Votre fiche projet est prête.
                     </h2>
 
-                    <div className="mt-4 inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-dim-surface border border-dim-line text-sm font-heading font-bold text-[#09090B]">
+                    <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F5F5F7] text-xs sm:text-sm font-medium text-[#1D1D1F]">
                       <FileText className="w-4 h-4 text-dim-pink shrink-0" />
-                      <span className="truncate max-w-[260px] sm:max-w-[360px]">
+                      <span className="truncate max-w-[240px] sm:max-w-[340px]">
                         {generatedDoc.fileName}
                       </span>
                     </div>
 
                     {generatedDoc.emailSent && (
-                      <p className="mt-2.5 text-xs font-heading font-bold uppercase tracking-wider text-emerald-600">
+                      <p className="mt-2.5 text-xs font-medium text-emerald-600">
                         Copie envoyée à {emailDisplay}
                       </p>
                     )}
 
-                    <div className="mt-8 w-full max-w-md space-y-3">
+                    <div className="mt-7 w-full max-w-md space-y-3">
                       <button
                         onClick={handleWhatsAppSend}
-                        className="w-full py-4 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-heading font-bold text-base sm:text-lg inline-flex items-center justify-center gap-2.5 shadow-lg transition-all"
+                        className="w-full py-3.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white text-sm sm:text-base font-medium inline-flex items-center justify-center gap-2 transition-colors"
                       >
-                        <MessageCircle className="w-5 h-5" />
+                        <MessageCircle className="w-4 h-4" />
                         <span>Envoyer sur WhatsApp</span>
-                        <ArrowUpRight className="w-5 h-5" />
                       </button>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <button
                           onClick={handleMailSend}
-                          className="w-full py-3.5 rounded-2xl bg-[#09090B] hover:dim-gradient-bg text-white font-heading font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-all"
+                          className="w-full py-3 rounded-full bg-[#1D1D1F] hover:opacity-90 text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-opacity"
                         >
                           <Mail className="w-4 h-4" />
                           <span>Envoyer par Mail</span>
@@ -295,7 +281,7 @@ export default function ContactClient({ settings, services }: ContactClientProps
                           onClick={() =>
                             downloadPdfFile(generatedDoc.pdfBase64, generatedDoc.fileName)
                           }
-                          className="w-full py-3.5 rounded-2xl border-2 border-[#09090B] text-[#09090B] hover:bg-[#09090B] hover:text-white font-heading font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-all"
+                          className="w-full py-3 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F] text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
                         >
                           <FileDown className="w-4 h-4" />
                           <span>Télécharger PDF</span>
@@ -305,24 +291,23 @@ export default function ContactClient({ settings, services }: ContactClientProps
                   </div>
                 ) : (
                   <div>
-                    <div className="flex items-center gap-4 mb-8">
+                    <div className="flex items-center gap-3.5 mb-7">
                       <img
                         src="/brand/logo-dim.jpg"
                         alt="DIM"
-                        className="w-12 h-12 aspect-square object-contain rounded-xl shadow-sm shrink-0"
+                        className="w-10 h-10 aspect-square object-contain rounded-xl shrink-0"
                       />
                       <div>
-                        <span className="block font-heading font-bold text-xs uppercase tracking-[0.16em] dim-gradient-text">
-                          FICHE PROJET PDF
+                        <span className="block text-xs font-semibold dim-gradient-text">
+                          Fiche projet PDF
                         </span>
-                        <h2 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">
-                          DÉMARRER<span className="dim-gradient-text">.</span>
+                        <h2 className="font-display font-semibold text-xl sm:text-2xl tracking-[-0.02em]">
+                          Démarrer votre projet
                         </h2>
                       </div>
                     </div>
 
-                    <form onSubmit={handleSubmit} className="space-y-5">
-                      {/* Invisible anti-spam honeypot */}
+                    <form onSubmit={handleSubmit} className="space-y-4">
                       <input
                         type="text"
                         name="website"
@@ -335,15 +320,15 @@ export default function ContactClient({ settings, services }: ContactClientProps
                       />
 
                       {error && (
-                        <div className="px-4 py-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-bold flex items-center gap-2.5">
-                          <AlertCircle className="w-5 h-5 shrink-0" />
+                        <div className="px-4 py-3 rounded-2xl bg-rose-50 text-rose-700 text-sm font-medium flex items-center gap-2">
+                          <AlertCircle className="w-4 h-4 shrink-0" />
                           <span>{error}</span>
                         </div>
                       )}
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label className="block font-heading font-bold text-xs uppercase tracking-[0.14em] text-[#09090B] mb-2">
+                          <label className="block text-xs font-medium text-[#6E6E73] mb-1.5">
                             Nom *
                           </label>
                           <input
@@ -352,11 +337,11 @@ export default function ContactClient({ settings, services }: ContactClientProps
                             value={fullName}
                             onChange={(e) => setFullName(e.target.value)}
                             placeholder="Votre nom"
-                            className="w-full px-4 py-4 rounded-2xl bg-[#FAFAFB] border-2 border-[#E4E4E7] hover:border-[#09090B]/40 focus:border-[#09090B] focus:bg-white text-[#09090B] placeholder:text-[#71717A] font-medium text-base focus:outline-none transition-all"
+                            className="w-full px-4 py-3 rounded-2xl bg-[#F5F5F7] border border-transparent focus:border-[#1D1D1F] focus:bg-white text-[#1D1D1F] placeholder:text-[#86868B] text-base focus:outline-none transition-all"
                           />
                         </div>
                         <div>
-                          <label className="block font-heading font-bold text-xs uppercase tracking-[0.14em] text-[#09090B] mb-2">
+                          <label className="block text-xs font-medium text-[#6E6E73] mb-1.5">
                             Entreprise
                           </label>
                           <input
@@ -364,14 +349,14 @@ export default function ContactClient({ settings, services }: ContactClientProps
                             value={company}
                             onChange={(e) => setCompany(e.target.value)}
                             placeholder="Optionnel"
-                            className="w-full px-4 py-4 rounded-2xl bg-[#FAFAFB] border-2 border-[#E4E4E7] hover:border-[#09090B]/40 focus:border-[#09090B] focus:bg-white text-[#09090B] placeholder:text-[#71717A] font-medium text-base focus:outline-none transition-all"
+                            className="w-full px-4 py-3 rounded-2xl bg-[#F5F5F7] border border-transparent focus:border-[#1D1D1F] focus:bg-white text-[#1D1D1F] placeholder:text-[#86868B] text-base focus:outline-none transition-all"
                           />
                         </div>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label className="block font-heading font-bold text-xs uppercase tracking-[0.14em] text-[#09090B] mb-2">
+                          <label className="block text-xs font-medium text-[#6E6E73] mb-1.5">
                             Email *
                           </label>
                           <input
@@ -380,11 +365,11 @@ export default function ContactClient({ settings, services }: ContactClientProps
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="nom@email.com"
-                            className="w-full px-4 py-4 rounded-2xl bg-[#FAFAFB] border-2 border-[#E4E4E7] hover:border-[#09090B]/40 focus:border-[#09090B] focus:bg-white text-[#09090B] placeholder:text-[#71717A] font-medium text-base focus:outline-none transition-all"
+                            className="w-full px-4 py-3 rounded-2xl bg-[#F5F5F7] border border-transparent focus:border-[#1D1D1F] focus:bg-white text-[#1D1D1F] placeholder:text-[#86868B] text-base focus:outline-none transition-all"
                           />
                         </div>
                         <div>
-                          <label className="block font-heading font-bold text-xs uppercase tracking-[0.14em] text-[#09090B] mb-2">
+                          <label className="block text-xs font-medium text-[#6E6E73] mb-1.5">
                             WhatsApp *
                           </label>
                           <input
@@ -393,59 +378,52 @@ export default function ContactClient({ settings, services }: ContactClientProps
                             value={phone}
                             onChange={(e) => setPhone(e.target.value)}
                             placeholder="+228 ..."
-                            className="w-full px-4 py-4 rounded-2xl bg-[#FAFAFB] border-2 border-[#E4E4E7] hover:border-[#09090B]/40 focus:border-[#09090B] focus:bg-white text-[#09090B] placeholder:text-[#71717A] font-medium text-base focus:outline-none transition-all"
+                            className="w-full px-4 py-3 rounded-2xl bg-[#F5F5F7] border border-transparent focus:border-[#1D1D1F] focus:bg-white text-[#1D1D1F] placeholder:text-[#86868B] text-base focus:outline-none transition-all"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block font-heading font-bold text-xs uppercase tracking-[0.14em] text-[#09090B] mb-2">
+                        <label className="block text-xs font-medium text-[#6E6E73] mb-1.5">
                           Prestation
                         </label>
                         <div className="relative">
                           <select
                             value={serviceId}
                             onChange={(e) => setServiceId(e.target.value)}
-                            className="w-full appearance-none px-4 py-4 pr-11 rounded-2xl bg-[#FAFAFB] border-2 border-[#E4E4E7] hover:border-[#09090B]/40 focus:border-[#09090B] focus:bg-white text-[#09090B] font-heading font-bold text-base focus:outline-none transition-all"
+                            className="w-full appearance-none px-4 py-3 pr-10 rounded-2xl bg-[#F5F5F7] border border-transparent focus:border-[#1D1D1F] focus:bg-white text-[#1D1D1F] font-medium text-base focus:outline-none transition-all"
                           >
-                            <option value="">Sélectionner une prestation</option>
+                            <option value="">Choisir une prestation</option>
                             {services.map((s) => (
                               <option key={s.id} value={s.id}>
                                 {s.title}
                               </option>
                             ))}
                           </select>
-                          <ChevronDown className="w-5 h-5 text-[#09090B] absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <ChevronDown className="w-4 h-4 text-[#6E6E73] absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block font-heading font-bold text-xs uppercase tracking-[0.14em] text-[#09090B] mb-2">
-                          Objectif *
+                        <label className="block text-xs font-medium text-[#6E6E73] mb-1.5">
+                          Votre besoin *
                         </label>
                         <textarea
                           required
-                          rows={4}
+                          rows={3}
                           value={needDesc}
                           onChange={(e) => setNeedDesc(e.target.value)}
-                          placeholder="Site web, Ads, Coaching..."
-                          className="w-full px-4 py-4 rounded-2xl bg-[#FAFAFB] border-2 border-[#E4E4E7] hover:border-[#09090B]/40 focus:border-[#09090B] focus:bg-white text-[#09090B] placeholder:text-[#71717A] font-medium text-base focus:outline-none transition-all resize-none"
+                          placeholder="Décrivez brièvement votre projet..."
+                          className="w-full px-4 py-3 rounded-2xl bg-[#F5F5F7] border border-transparent focus:border-[#1D1D1F] focus:bg-white text-[#1D1D1F] placeholder:text-[#86868B] text-base focus:outline-none transition-all resize-none"
                         />
                       </div>
 
                       <button
                         type="submit"
                         disabled={loading}
-                        className="group w-full py-4 sm:py-5 rounded-2xl bg-[#09090B] hover:dim-gradient-bg text-white font-heading font-bold text-base sm:text-lg inline-flex items-center justify-center gap-2 shadow-lg transition-all duration-300 disabled:opacity-50"
+                        className="w-full py-3.5 rounded-full bg-[#1D1D1F] hover:opacity-90 text-white text-sm sm:text-base font-medium transition-opacity disabled:opacity-50"
                       >
-                        <span>
-                          {loading
-                            ? "Génération de la fiche..."
-                            : "Générer ma fiche & Envoyer"}
-                        </span>
-                        {!loading && (
-                          <ArrowUpRight className="w-5 h-5 stroke-[2.5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        )}
+                        {loading ? "Génération de la fiche..." : "Générer ma fiche PDF"}
                       </button>
                     </form>
                   </div>

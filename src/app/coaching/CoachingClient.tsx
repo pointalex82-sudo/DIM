@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useMemo, useRef } from "react";
-import { ArrowUpRight, Cpu, Target, Compass, Sparkles, RotateCcw } from "lucide-react";
+import { ChevronRight, Cpu, Target, Compass, Sparkles, RotateCcw } from "lucide-react";
 import { RequestModal } from "@/components/RequestModal";
 import { MotionReveal } from "@/components/MotionReveal";
 
@@ -14,46 +14,26 @@ type TrackId = "ALL" | "ads" | "ia" | "outils" | "contenu";
 
 const TRACKS: {
   id: Exclude<TrackId, "ALL">;
-  num: string;
   title: string;
   tag: string;
   icon: any;
 }[] = [
-  {
-    id: "ads",
-    num: "01",
-    title: "FACEBOOK ADS",
-    tag: "Campagnes · ROAS",
-    icon: Target,
-  },
+  { id: "ads", title: "Facebook Ads", tag: "Campagnes · ROAS", icon: Target },
   {
     id: "ia",
-    num: "02",
-    title: "INTELLIGENCE ARTIFICIELLE",
+    title: "Intelligence Artificielle",
     tag: "Prompts · Productivité",
     icon: Cpu,
   },
-  {
-    id: "outils",
-    num: "03",
-    title: "OUTILS DIGITAUX",
-    tag: "Web · CRM · Autonomie",
-    icon: Compass,
-  },
-  {
-    id: "contenu",
-    num: "04",
-    title: "CONTENU",
-    tag: "Réseaux · Vidéo · Impact",
-    icon: Sparkles,
-  },
+  { id: "outils", title: "Outils Digitaux", tag: "Web · CRM · Autonomie", icon: Compass },
+  { id: "contenu", title: "Contenu", tag: "Réseaux · Vidéo", icon: Sparkles },
 ];
 
 const TRACK_LABELS: Record<string, string> = {
-  ads: "FACEBOOK ADS",
-  ia: "INTELLIGENCE ARTIFICIELLE",
-  outils: "OUTILS DIGITAUX",
-  contenu: "CONTENU",
+  ads: "Facebook Ads",
+  ia: "Intelligence Artificielle",
+  outils: "Outils Digitaux",
+  contenu: "Contenu",
 };
 
 function inferTrack(service: any): Exclude<TrackId, "ALL"> {
@@ -61,10 +41,10 @@ function inferTrack(service: any): Exclude<TrackId, "ALL"> {
   if (icon === "ads" || icon === "ia" || icon === "outils" || icon === "contenu") {
     return icon;
   }
-  const text = `${service.title} ${service.slug} ${service.shortDesc}`.toLowerCase();
+  const text = `${service.title} ${service.slug}`.toLowerCase();
   if (text.includes("ia") || text.includes("intelligence") || text.includes("prompt")) return "ia";
-  if (text.includes("ads") || text.includes("publicit") || text.includes("facebook")) return "ads";
-  if (text.includes("contenu") || text.includes("vidéo") || text.includes("video") || text.includes("reels")) return "contenu";
+  if (text.includes("ads") || text.includes("publicit")) return "ads";
+  if (text.includes("contenu") || text.includes("vidéo")) return "contenu";
   return "outils";
 }
 
@@ -97,94 +77,77 @@ export default function CoachingClient({
     return coachingServices.filter((cs) => inferTrack(cs) === selectedTrack);
   }, [coachingServices, selectedTrack]);
 
-  const countByTrack = useMemo(() => {
-    const counts: Record<string, number> = { ads: 0, ia: 0, outils: 0, contenu: 0 };
-    coachingServices.forEach((cs) => {
-      const t = inferTrack(cs);
-      counts[t] = (counts[t] || 0) + 1;
-    });
-    return counts;
-  }, [coachingServices]);
-
   return (
-    <div className="bg-white text-[#09090B] pt-24 sm:pt-32 pb-16 sm:pb-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        {/* Header */}
-        <MotionReveal className="pt-4 sm:pt-6 pb-6 sm:pb-10 border-b border-dim-line sm:border-b-2 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <span className="inline-block px-3.5 py-1 rounded-full bg-dim-surface font-heading font-bold text-xs sm:text-sm uppercase tracking-wider dim-gradient-text mb-3">
-              1-on-1 · Pratique
-            </span>
-            <h1 className="font-display font-extrabold text-3xl sm:text-7xl tracking-[-0.045em] leading-[0.94] uppercase">
-              COACHING<span className="dim-gradient-text">.</span>
+    <div className="bg-white text-[#1D1D1F] pt-28 sm:pt-36 pb-24 sm:pb-32">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        {/* Header + Visual Banner */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center mb-14 sm:mb-20">
+          <MotionReveal className="lg:col-span-6">
+            <p className="text-xs sm:text-sm font-semibold dim-gradient-text mb-2">
+              Coaching 1-on-1
+            </p>
+            <h1 className="font-display font-semibold text-3xl sm:text-5xl tracking-[-0.035em] leading-[1.08] text-[#1D1D1F]">
+              Maîtrisez les outils modernes.
             </h1>
-          </div>
+            <p className="mt-4 text-base sm:text-lg text-[#6E6E73]">
+              Choisissez un domaine ci-dessous pour voir les formations associées.
+            </p>
+            <div className="mt-7">
+              <button
+                onClick={() => openModal()}
+                className="px-7 py-3 sm:py-3.5 rounded-full bg-[#1D1D1F] hover:opacity-90 text-white text-sm sm:text-base font-medium transition-opacity"
+              >
+                Demander un coaching
+              </button>
+            </div>
+          </MotionReveal>
 
-          <button
-            onClick={() => openModal()}
-            className="group self-start sm:self-auto px-6 sm:px-8 py-3 sm:py-4 rounded-full bg-[#09090B] hover:dim-gradient-bg text-white font-heading font-bold text-sm sm:text-base inline-flex items-center gap-1.5 sm:gap-2 transition-all duration-300 hover:scale-[1.03]"
-          >
-            <span>Réserver</span>
-            <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </button>
-        </MotionReveal>
+          <MotionReveal delay={0.06} className="lg:col-span-6">
+            <div className="rounded-2xl sm:rounded-3xl overflow-hidden bg-[#F5F5F7] border border-black/[0.04]">
+              <img
+                src="/images/service-coaching.jpg"
+                alt="Coaching Digital DIM"
+                className="w-full aspect-[16/10] object-cover"
+              />
+            </div>
+          </MotionReveal>
+        </div>
 
-        {/* 4 STRICTLY EQUAL RECTANGLES — Sleek 2x2 Grid on Mobile & Desktop */}
-        <div className="grid grid-cols-2 auto-rows-fr gap-3 sm:gap-5 py-7 sm:py-14">
+        {/* 4 Equal Interactive Domain Cards */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-3.5 sm:gap-6 mb-16 sm:mb-20">
           {TRACKS.map((track, idx) => {
             const Icon = track.icon;
             const isActive = selectedTrack === track.id;
 
             return (
-              <MotionReveal key={track.id} delay={idx * 0.05} className="h-full">
+              <MotionReveal key={track.id} delay={idx * 0.04} className="h-full">
                 <button
                   onClick={() => handleTrackClick(track.id)}
-                  className={`group w-full h-full min-h-[138px] sm:min-h-[225px] text-left rounded-2xl sm:rounded-3xl p-4 sm:p-8 flex flex-col justify-between overflow-hidden transition-all duration-300 border sm:border-2 ${
+                  className={`w-full h-full min-h-[130px] sm:min-h-[170px] text-left rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col justify-between transition-all duration-300 ${
                     isActive
-                      ? "bg-[#09090B] text-white border-[#09090B] shadow-[0_18px_40px_-14px_rgba(20,50,255,0.35),0_10px_24px_-12px_rgba(242,0,166,0.3)] -translate-y-0.5"
-                      : "dim-tile border-[#E4E4E7]"
+                      ? "bg-[#1D1D1F] text-white shadow-xl -translate-y-0.5"
+                      : "studio-card text-[#1D1D1F]"
                   }`}
                 >
-                  <div className="flex items-center justify-between w-full gap-2">
-                    <div
-                      className={`w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center transition-colors shrink-0 ${
-                        isActive
-                          ? "dim-gradient-bg text-white"
-                          : "bg-dim-surface group-hover:bg-white/15"
-                      }`}
-                    >
-                      <Icon className="w-4 h-4 sm:w-6 sm:h-6" />
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`hidden sm:inline-block px-3.5 py-1.5 rounded-full font-heading font-bold text-xs uppercase tracking-wider ${
-                          isActive
-                            ? "bg-white/15 text-white"
-                            : "bg-dim-surface group-hover:bg-white/15"
-                        }`}
-                      >
-                        {countByTrack[track.id] || 0} prog.
-                      </span>
-                      <div
-                        className={`w-8 h-8 sm:w-11 sm:h-11 rounded-full border sm:border-2 flex items-center justify-center transition-all duration-300 shrink-0 ${
-                          isActive
-                            ? "dim-gradient-bg border-transparent text-white rotate-45"
-                            : "border-current/25 group-hover:dim-gradient-bg group-hover:border-transparent"
-                        }`}
-                      >
-                        <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
-                      </div>
-                    </div>
+                  <div
+                    className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center ${
+                      isActive ? "dim-gradient-bg text-white" : "bg-white text-[#1D1D1F]"
+                    }`}
+                  >
+                    <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
 
-                  <div className="mt-4 sm:mt-6 min-w-0">
-                    <span className="font-heading font-bold text-[10px] sm:text-sm uppercase tracking-wider opacity-65 block truncate">
-                      {track.num} · {track.tag}
-                    </span>
-                    <h2 className="font-display font-extrabold text-[13px] sm:text-[22px] lg:text-[25px] tracking-[-0.025em] leading-snug mt-1 sm:mt-2 break-words">
+                  <div className="mt-4">
+                    <h2 className="font-display font-semibold text-sm sm:text-lg leading-snug tracking-[-0.015em]">
                       {track.title}
                     </h2>
+                    <p
+                      className={`mt-1 text-xs ${
+                        isActive ? "text-white/65" : "text-[#6E6E73]"
+                      }`}
+                    >
+                      {track.tag}
+                    </p>
                   </div>
                 </button>
               </MotionReveal>
@@ -192,58 +155,49 @@ export default function CoachingClient({
           })}
         </div>
 
-        {/* Grouped Programs Section */}
-        <section ref={programmesRef} className="pt-4 sm:pt-6 scroll-mt-24">
-          <MotionReveal className="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8">
-            <div className="flex items-center gap-2.5 sm:gap-3">
-              <h2 className="font-display font-extrabold text-xl sm:text-4xl tracking-[-0.035em] uppercase">
-                {selectedTrack === "ALL"
-                  ? "PROGRAMMES"
-                  : TRACK_LABELS[selectedTrack]}
-                <span className="dim-gradient-text">.</span>
-              </h2>
-              <span className="px-3 py-1 rounded-full bg-dim-surface font-heading font-bold text-xs sm:text-sm uppercase tracking-wider text-[#09090B]">
-                {filteredPrograms.length}
-              </span>
-            </div>
+        {/* Filtered Programs */}
+        <section ref={programmesRef} className="scroll-mt-28">
+          <MotionReveal className="flex flex-wrap items-center justify-between gap-4 mb-8">
+            <h2 className="font-display font-semibold text-2xl sm:text-3xl tracking-[-0.025em] text-[#1D1D1F]">
+              {selectedTrack === "ALL"
+                ? "Programmes disponibles"
+                : TRACK_LABELS[selectedTrack]}
+            </h2>
 
             {selectedTrack !== "ALL" && (
               <button
                 onClick={() => setSelectedTrack("ALL")}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#09090B] sm:border-2 text-[#09090B] hover:bg-[#09090B] hover:text-white font-heading font-bold text-xs sm:text-sm transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F5F5F7] hover:bg-[#1D1D1F] hover:text-white text-xs sm:text-sm font-medium transition-colors"
               >
-                <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                <span>Tout voir</span>
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Tout afficher</span>
               </button>
             )}
           </MotionReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-3.5 sm:gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-5 sm:gap-6">
             {filteredPrograms.map((cs, idx) => {
               const trackKey = inferTrack(cs);
               return (
                 <MotionReveal key={cs.id} delay={idx * 0.03} className="h-full">
                   <button
                     onClick={() => openModal(cs.id, cs.title)}
-                    className="dim-tile group w-full h-full min-h-[135px] sm:min-h-[210px] text-left rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col justify-between overflow-hidden"
+                    className="studio-card-white group w-full h-full min-h-[155px] text-left rounded-2xl sm:rounded-3xl p-6 sm:p-7 flex flex-col justify-between"
                   >
-                    <div className="flex items-center justify-between w-full gap-3">
-                      <span className="px-3 py-1 rounded-full bg-dim-surface group-hover:bg-white/15 font-heading font-bold text-[10px] sm:text-xs uppercase tracking-wider">
+                    <div>
+                      <span className="text-xs font-semibold text-[#6E6E73]">
                         {TRACK_LABELS[trackKey]}
                       </span>
-                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-current/25 sm:border-2 flex items-center justify-center shrink-0 group-hover:dim-gradient-bg group-hover:border-transparent transition-all duration-300">
-                        <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
-                      </div>
-                    </div>
-
-                    <div className="mt-4 sm:mt-6 min-w-0">
-                      <h3 className="font-display font-bold text-[15px] sm:text-xl leading-snug tracking-[-0.02em] break-words">
+                      <h3 className="mt-1.5 font-display font-semibold text-base sm:text-lg text-[#1D1D1F] leading-snug tracking-[-0.015em]">
                         {cs.title}
                       </h3>
-                      <p className="mt-1 sm:mt-2.5 font-heading font-semibold text-xs sm:text-sm opacity-65">
-                        {cs.shortDesc}
-                      </p>
+                      <p className="mt-1.5 text-sm text-[#6E6E73]">{cs.shortDesc}</p>
                     </div>
+
+                    <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-[#1432FF]">
+                      <span>Choisir</span>
+                      <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                    </span>
                   </button>
                 </MotionReveal>
               );
