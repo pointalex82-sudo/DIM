@@ -70,12 +70,12 @@ export default function RealisationsClient({
   };
 
   return (
-    <div className="bg-white text-[#09090B] pt-28 sm:pt-36 pb-24 sm:pb-36">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        {/* 1 Mot Header */}
-        <MotionReveal className="pb-10 sm:pb-14 border-b border-dim-line flex items-end justify-between gap-4">
+    <div className="bg-white text-[#09090B] pt-24 sm:pt-32 pb-20 sm:pb-32">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        {/* Header */}
+        <MotionReveal className="pb-8 sm:pb-12 border-b border-dim-line flex items-end justify-between gap-4">
           <div>
-            <h1 className="font-display font-extrabold text-3xl sm:text-6xl tracking-[-0.045em] leading-[0.95] uppercase">
+            <h1 className="font-display font-black text-3xl sm:text-5xl lg:text-6xl tracking-[-0.035em] leading-none uppercase">
               PROJETS<span className="dim-gradient-text">.</span>
             </h1>
             {initialPortfolio.length === 0 && (
@@ -94,14 +94,13 @@ export default function RealisationsClient({
           </button>
         </MotionReveal>
 
-        {/* Real projects grid when populated */}
         {initialPortfolio.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 auto-rows-fr gap-6 py-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 auto-rows-fr gap-6 py-10">
             {initialPortfolio.map((item, idx) => (
               <MotionReveal key={item.id} delay={idx * 0.05} className="h-full">
                 <button
                   onClick={() => startProject(`Projet similaire : ${item.title}`)}
-                  className="dim-tile group w-full h-full min-h-[170px] text-left rounded-3xl p-7 flex flex-col justify-between"
+                  className="dim-tile group w-full h-full min-h-[170px] text-left rounded-3xl p-7 flex flex-col justify-between gap-5 overflow-hidden"
                 >
                   <div className="flex items-center justify-between w-full">
                     <span className="font-heading font-bold text-xs uppercase tracking-widest opacity-55">
@@ -109,45 +108,48 @@ export default function RealisationsClient({
                     </span>
                     <ArrowUpRight className="w-5 h-5" />
                   </div>
-                  <h2 className="font-display font-bold text-xl mt-6">{item.title}</h2>
+                  <h2 className="font-display font-extrabold text-xl">{item.title}</h2>
                 </button>
               </MotionReveal>
             ))}
           </div>
         )}
 
-        {/* Start a Project — 4 Equal 1-Click Rectangles */}
-        <section className="py-12 sm:py-16">
-          <MotionReveal className="mb-8 sm:mb-10">
-            <h2 className="font-display font-extrabold text-xl sm:text-3xl tracking-[-0.035em] uppercase">
+        {/* Start a Project — 4 Equal Boxes */}
+        <section className="py-10 sm:py-14">
+          <MotionReveal className="mb-7 sm:mb-9">
+            <h2 className="font-display font-extrabold text-xl sm:text-3xl tracking-[-0.03em] uppercase">
               VOTRE PROJET<span className="dim-gradient-text">.</span>
             </h2>
           </MotionReveal>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-3.5 sm:gap-5 mb-12">
+          <div className="grid grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-3.5 sm:gap-5 mb-10 sm:mb-12">
             {START_OPTIONS.map((opt, idx) => (
               <MotionReveal key={opt.num} delay={idx * 0.04} className="h-full">
                 <button
                   onClick={() => startProject(opt.preset)}
-                  className="dim-tile group w-full h-full min-h-[128px] sm:min-h-[175px] text-left rounded-2xl sm:rounded-3xl p-4 sm:p-7 flex flex-col justify-between overflow-hidden"
+                  className="dim-tile group w-full h-full min-h-[155px] sm:min-h-[195px] text-left rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col justify-between gap-4 overflow-hidden"
                 >
                   <div className="flex items-start justify-between w-full gap-2">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-dim-surface group-hover:bg-white/10 flex items-center justify-center shrink-0 transition-colors">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-dim-surface group-hover:bg-white/10 flex items-center justify-center shrink-0 transition-colors">
                       <OfferIllustration
                         kind={opt.illustration}
                         className="w-8 h-8 sm:w-10 sm:h-10"
                       />
                     </div>
-                    <div className="w-8 h-8 rounded-full border border-current/25 flex items-center justify-center group-hover:dim-gradient-bg group-hover:border-transparent transition-all duration-300">
+                    <div className="w-8 h-8 rounded-full border border-current/25 flex items-center justify-center group-hover:dim-gradient-bg group-hover:border-transparent transition-all duration-300 shrink-0">
                       <ArrowUpRight className="w-4 h-4" />
                     </div>
                   </div>
 
-                  <div className="mt-4">
-                    <h3 className="font-display font-extrabold text-sm sm:text-lg tracking-tight leading-snug">
+                  <div className="min-w-0 w-full">
+                    <span className="font-heading font-bold text-[10px] sm:text-[11px] uppercase tracking-[0.16em] opacity-45 block mb-1">
+                      {opt.num}
+                    </span>
+                    <h3 className="font-display font-extrabold text-sm sm:text-lg tracking-tight leading-snug break-words">
                       {opt.title}
                     </h3>
-                    <p className="mt-1 font-heading font-semibold text-[11px] sm:text-xs opacity-60">
+                    <p className="mt-1 font-heading font-medium text-[11px] sm:text-xs opacity-65">
                       {opt.msg}
                     </p>
                   </div>
@@ -164,9 +166,9 @@ export default function RealisationsClient({
                 <img
                   src="/brand/logo-dim.jpg"
                   alt="DIM"
-                  className="w-10 h-10 sm:w-12 sm:h-12 aspect-square object-contain rounded-xl shrink-0"
+                  className="w-11 h-11 sm:w-12 sm:h-12 aspect-square object-contain rounded-xl shrink-0"
                 />
-                <h3 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight uppercase">
+                <h3 className="font-display font-black text-xl sm:text-3xl tracking-tight uppercase">
                   LANCEZ AVEC DIM<span className="dim-gradient-text">.</span>
                 </h3>
               </div>

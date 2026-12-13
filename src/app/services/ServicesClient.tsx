@@ -37,24 +37,24 @@ export default function ServicesClient({
   }, [initialServices, selected]);
 
   return (
-    <div className="bg-white text-[#09090B] pt-28 sm:pt-36 pb-24 sm:pb-36">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        {/* 1 Mot Header */}
-        <MotionReveal className="pb-10 sm:pb-14 border-b border-dim-line flex items-end justify-between gap-4">
-          <h1 className="font-display font-extrabold text-3xl sm:text-6xl tracking-[-0.045em] leading-[0.95] uppercase">
+    <div className="bg-white text-[#09090B] pt-24 sm:pt-32 pb-20 sm:pb-32">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        {/* Header */}
+        <MotionReveal className="pb-8 sm:pb-12 border-b border-dim-line flex items-end justify-between gap-4">
+          <h1 className="font-display font-black text-3xl sm:text-5xl lg:text-6xl tracking-[-0.035em] leading-none uppercase">
             SERVICES<span className="dim-gradient-text">.</span>
           </h1>
           <Link
             href="/coaching"
-            className="inline-flex items-center gap-1 font-heading font-bold text-xs sm:text-sm uppercase tracking-wider text-ink-muted hover:text-[#09090B] transition-colors"
+            className="inline-flex items-center gap-1 font-heading font-bold text-xs sm:text-sm uppercase tracking-wider text-ink-muted hover:text-[#09090B] transition-colors shrink-0"
           >
             <span>Coaching</span>
             <ArrowUpRight className="w-4 h-4" />
           </Link>
         </MotionReveal>
 
-        {/* 3 Filtres Ultra-Simples */}
-        <div className="py-8 sm:py-10">
+        {/* 3 Clean Filter Tabs */}
+        <div className="py-7 sm:py-9">
           <div className="inline-flex items-center gap-1 p-1 rounded-2xl bg-[#F4F4F6] border border-[#E4E4E7]">
             {CATEGORIES.map((cat) => {
               const active = selected === cat.id;
@@ -75,34 +75,34 @@ export default function ServicesClient({
           </div>
         </div>
 
-        {/* 6 Rectangles Égaux Aérés — 1 Mot · 1 Message · 1 Clic */}
-        <div className="grid grid-cols-1 md:grid-cols-2 auto-rows-fr gap-5 sm:gap-7">
+        {/* 6 Equal Boxes — Balanced Inner Alignment */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-5 sm:gap-6">
           {filtered.map((service, idx) => (
             <MotionReveal key={service.id} delay={idx * 0.04} className="h-full">
               <Link
                 href={`/services/${service.slug}`}
-                className="dim-tile group h-full min-h-[155px] sm:min-h-[195px] rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between overflow-hidden"
+                className="dim-tile group h-full min-h-[195px] sm:min-h-[225px] rounded-2xl sm:rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6 overflow-hidden"
               >
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start justify-between gap-3 w-full">
                   <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-dim-surface group-hover:bg-white/10 flex items-center justify-center shrink-0 transition-colors">
                     <OfferIllustration
                       kind={getServiceIllustration(service.slug)}
                       className="w-10 h-10 sm:w-12 sm:h-12"
                     />
                   </div>
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-current/25 flex items-center justify-center shrink-0 group-hover:dim-gradient-bg group-hover:border-transparent transition-all duration-300">
-                    <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <div className="w-9 h-9 rounded-full border border-current/25 flex items-center justify-center shrink-0 group-hover:dim-gradient-bg group-hover:border-transparent transition-all duration-300">
+                    <ArrowUpRight className="w-4 h-4" />
                   </div>
                 </div>
 
-                <div className="mt-6 min-w-0">
-                  <span className="font-heading font-bold text-[11px] uppercase tracking-[0.18em] opacity-50 block mb-1">
+                <div className="min-w-0 w-full">
+                  <span className="font-heading font-bold text-[11px] uppercase tracking-[0.16em] opacity-50 block mb-1.5">
                     0{idx + 1} · {service.category}
                   </span>
-                  <h2 className="font-display font-bold text-lg sm:text-xl leading-snug tracking-[-0.02em] break-words">
+                  <h2 className="font-display font-extrabold text-[17px] sm:text-lg leading-snug tracking-[-0.015em] break-words">
                     {service.title}
                   </h2>
-                  <p className="mt-2 font-heading font-semibold text-xs sm:text-sm opacity-60">
+                  <p className="mt-2 font-heading font-medium text-xs sm:text-sm opacity-65">
                     {service.shortDesc}
                   </p>
                 </div>

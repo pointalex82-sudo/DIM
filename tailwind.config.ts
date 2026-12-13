@@ -25,9 +25,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ["var(--font-display)", "sans-serif"],
-        heading: ["var(--font-heading)", "sans-serif"],
-        sans: ["var(--font-sans)", "sans-serif"],
+        display: ["var(--font-display)", "Montserrat", "sans-serif"],
+        heading: ["var(--font-heading)", "Montserrat", "sans-serif"],
+        sans: ["var(--font-sans)", "Montserrat", "sans-serif"],
       },
       backgroundImage: {
         "dim-gradient": "linear-gradient(135deg, #1432FF 0%, #8F12E6 52%, #F200A6 100%)",

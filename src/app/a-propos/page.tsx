@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { MotionReveal } from "@/components/MotionReveal";
+import { AboutScene } from "@/components/SceneIllustration";
 
 export const metadata = {
   title: "DIM — À Propos",
@@ -17,52 +18,60 @@ const VALUES = [
 
 export default function AboutPage() {
   return (
-    <div className="bg-white text-[#09090B] pt-28 sm:pt-36 pb-24 sm:pb-36">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        {/* Hero — Untouched Official Logo + 3 Words */}
-        <MotionReveal className="pb-14 sm:pb-20 border-b border-dim-line">
-          <img
-            src="/brand/logo-dim.jpg"
-            alt="DIM — Digital Influence Marketing"
-            className="w-16 h-16 sm:w-20 sm:h-20 aspect-square object-contain rounded-2xl shadow-md mb-8"
-          />
+    <div className="bg-white text-[#09090B] pt-24 sm:pt-32 pb-20 sm:pb-32">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        {/* Hero with Untouched Official Logo + Interface Illustration */}
+        <MotionReveal className="pb-12 sm:pb-16 border-b border-dim-line">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-7">
+              <img
+                src="/brand/logo-dim.jpg"
+                alt="DIM — Digital Influence Marketing"
+                className="w-16 h-16 sm:w-20 sm:h-20 aspect-square object-contain rounded-2xl shadow-md mb-7"
+              />
 
-          <h1 className="font-display font-extrabold text-3xl sm:text-6xl tracking-[-0.045em] leading-[0.96] uppercase">
-            VISER.<br />
-            PILOTER.<br />
-            GRANDIR<span className="dim-gradient-text">.</span>
-          </h1>
+              <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl tracking-[-0.035em] leading-[1.0] uppercase">
+                VISER.<br />
+                PILOTER.<br />
+                GRANDIR<span className="dim-gradient-text">.</span>
+              </h1>
+            </div>
+
+            <div className="lg:col-span-5">
+              <AboutScene className="w-full max-w-[360px] mx-auto h-auto" />
+            </div>
+          </div>
         </MotionReveal>
 
-        {/* Mission & Vision — 1 Mot Chacun */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 auto-rows-fr gap-4 sm:gap-6 py-14 sm:py-20">
+        {/* Mission & Vision — Equal Boxes */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 auto-rows-fr gap-4 sm:gap-6 py-12 sm:py-16">
           <MotionReveal className="h-full">
-            <div className="h-full rounded-2xl sm:rounded-3xl border border-dim-line p-6 sm:p-9 min-h-[125px] sm:min-h-[180px] flex flex-col justify-between">
+            <div className="h-full rounded-2xl sm:rounded-3xl border border-dim-line p-6 sm:p-8 min-h-[135px] sm:min-h-[175px] flex flex-col justify-between gap-4 overflow-hidden">
               <span className="font-heading font-bold text-xs uppercase tracking-[0.2em] dim-gradient-text">
                 MISSION
               </span>
-              <h2 className="font-display font-extrabold text-xl sm:text-3xl tracking-[-0.03em] mt-4">
+              <h2 className="font-display font-extrabold text-xl sm:text-3xl tracking-[-0.025em]">
                 RENTABILITÉ.
               </h2>
             </div>
           </MotionReveal>
 
           <MotionReveal delay={0.06} className="h-full">
-            <div className="h-full rounded-2xl sm:rounded-3xl bg-[#09090B] text-white p-6 sm:p-9 min-h-[125px] sm:min-h-[180px] flex flex-col justify-between">
+            <div className="h-full rounded-2xl sm:rounded-3xl bg-[#09090B] text-white p-6 sm:p-8 min-h-[135px] sm:min-h-[175px] flex flex-col justify-between gap-4 overflow-hidden">
               <span className="font-heading font-bold text-xs uppercase tracking-[0.2em] text-white/60">
                 VISION
               </span>
-              <h2 className="font-display font-extrabold text-xl sm:text-3xl tracking-[-0.03em] mt-4">
+              <h2 className="font-display font-extrabold text-xl sm:text-3xl tracking-[-0.025em]">
                 CROISSANCE<span className="dim-gradient-text">.</span>
               </h2>
             </div>
           </MotionReveal>
         </div>
 
-        {/* 4 Values — 1 Mot Par Rectangle */}
+        {/* 4 Values — Perfectly Centered & Fitted Inside Each Box */}
         <section className="py-6 sm:py-10">
-          <MotionReveal className="mb-8">
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl tracking-[-0.035em] uppercase">
+          <MotionReveal className="mb-7 sm:mb-9">
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl tracking-[-0.03em] uppercase">
               VALEURS<span className="dim-gradient-text">.</span>
             </h2>
           </MotionReveal>
@@ -70,11 +79,11 @@ export default function AboutPage() {
           <div className="grid grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-3.5 sm:gap-5">
             {VALUES.map((v, idx) => (
               <MotionReveal key={v.num} delay={idx * 0.05} className="h-full">
-                <div className="dim-tile h-full rounded-2xl sm:rounded-3xl p-5 sm:p-6 min-h-[105px] sm:min-h-[145px] flex flex-col justify-between overflow-hidden">
+                <div className="dim-tile h-full rounded-2xl sm:rounded-3xl p-5 sm:p-6 min-h-[115px] sm:min-h-[145px] flex flex-col justify-between gap-4 overflow-hidden">
                   <span className="font-heading font-bold text-xs tracking-widest opacity-50">
                     {v.num}
                   </span>
-                  <h3 className="font-display font-extrabold text-sm sm:text-lg lg:text-xl tracking-tight whitespace-nowrap">
+                  <h3 className="font-display font-extrabold text-sm sm:text-lg tracking-tight">
                     {v.title}
                   </h3>
                 </div>
@@ -83,9 +92,9 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Direct 1-Click CTA */}
-        <MotionReveal className="mt-14 pt-12 border-t border-dim-line flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-          <h2 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight uppercase">
+        {/* Direct CTA */}
+        <MotionReveal className="mt-12 pt-10 border-t border-dim-line flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+          <h2 className="font-display font-black text-2xl sm:text-3xl tracking-tight uppercase">
             COLLABORONS<span className="dim-gradient-text">.</span>
           </h2>
 

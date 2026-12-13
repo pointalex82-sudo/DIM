@@ -6,6 +6,10 @@ import { ArrowLeft, ArrowUpRight, Check, MessageCircle } from "lucide-react";
 import { RequestModal } from "@/components/RequestModal";
 import { MotionReveal } from "@/components/MotionReveal";
 import { SITE_SETTINGS } from "@/data/dim-data";
+import {
+  OfferIllustration,
+  getServiceIllustration,
+} from "@/components/OfferIllustration";
 
 interface ServiceDetailClientProps {
   service: any;
@@ -43,11 +47,19 @@ export default function ServiceDetailClient({
 
         {/* Hero Block */}
         <MotionReveal className="pb-8 sm:pb-12 border-b border-dim-line sm:border-b-2">
-          <span className="inline-block px-3.5 py-1.5 rounded-full bg-dim-surface font-heading font-bold text-xs sm:text-sm uppercase tracking-wider dim-gradient-text mb-4 sm:mb-6">
-            {service.category}
-          </span>
+          <div className="flex items-center gap-4 mb-5 sm:mb-7">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-dim-surface border border-dim-line flex items-center justify-center shrink-0">
+              <OfferIllustration
+                kind={getServiceIllustration(service.slug, service.icon)}
+                className="w-11 h-11 sm:w-13 sm:h-13"
+              />
+            </div>
+            <span className="inline-block px-3.5 py-1.5 rounded-full bg-dim-surface font-heading font-bold text-xs sm:text-sm uppercase tracking-wider dim-gradient-text">
+              {service.category}
+            </span>
+          </div>
 
-          <h1 className="font-display font-extrabold text-2xl sm:text-5xl lg:text-6xl tracking-[-0.035em] leading-[1.08] text-[#09090B]">
+          <h1 className="font-display font-black text-2xl sm:text-4xl lg:text-5xl tracking-[-0.03em] leading-[1.1] text-[#09090B]">
             {service.title}
           </h1>
 
