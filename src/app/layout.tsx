@@ -3,6 +3,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { DimClickAura } from "@/components/DimClickAura";
 
 export const metadata: Metadata = {
   title: {
@@ -45,6 +46,7 @@ export default function RootLayout({
   return (
     <html lang="fr" className="bg-white">
       <body className="min-h-screen flex flex-col bg-white text-[#09090B] antialiased selection:bg-[#09090B] selection:text-white font-sans">
+        <DimClickAura />
         <Navbar />
         <main className="flex-grow">{children}</main>
         <Footer />

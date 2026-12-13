@@ -4,6 +4,7 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { MotionReveal } from "@/components/MotionReveal";
+import { DimVisualStage } from "@/components/DimVisualStage";
 import {
   OfferIllustration,
   getServiceIllustration,
@@ -36,47 +37,73 @@ export default function ServicesClient({
     return initialServices.filter((s) => s.category === selected);
   }, [initialServices, selected]);
 
+  const activeSlideId =
+    selected === "Web"
+      ? "web-3d"
+      : selected === "Acquisition"
+      ? "growth-3d"
+      : "hero-3d";
+
   return (
     <div className="bg-white text-[#09090B] pt-24 sm:pt-32 pb-20 sm:pb-32">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        {/* Header */}
-        <MotionReveal className="pb-8 sm:pb-12 border-b border-dim-line flex items-end justify-between gap-4">
-          <h1 className="font-display font-black text-3xl sm:text-5xl lg:text-6xl tracking-[-0.035em] leading-none uppercase">
-            SERVICES<span className="dim-gradient-text">.</span>
-          </h1>
-          <Link
-            href="/coaching"
-            className="inline-flex items-center gap-1 font-heading font-bold text-xs sm:text-sm uppercase tracking-wider text-ink-muted hover:text-[#09090B] transition-colors shrink-0"
-          >
-            <span>Coaching</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </Link>
+        {/* Header + Looping Theme 2 & 4 Visual Stage */}
+        <MotionReveal className="pb-10 sm:pb-14 border-b border-dim-line">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-6">
+              <div className="flex items-center gap-4 mb-5">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-dim-surface border border-dim-line font-heading font-bold text-[11px] uppercase tracking-[0.16em]">
+                  <span className="w-1.5 h-1.5 rounded-full dim-gradient-bg" />
+                  CATALOGUE
+                </span>
+                <Link
+                  href="/coaching"
+                  className="inline-flex items-center gap-1 font-heading font-bold text-xs uppercase tracking-wider text-ink-muted hover:text-[#09090B] transition-colors"
+                >
+                  <span>Coaching</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+
+              <h1 className="font-display font-black text-3xl sm:text-5xl lg:text-6xl tracking-[-0.035em] leading-none uppercase">
+                SERVICES<span className="dim-gradient-text">.</span>
+              </h1>
+
+              {/* 3 Clean Filter Tabs */}
+              <div className="mt-7 sm:mt-9">
+                <div className="inline-flex items-center gap-1 p-1 rounded-2xl bg-[#F4F4F6] border border-[#E4E4E7]">
+                  {CATEGORIES.map((cat) => {
+                    const active = selected === cat.id;
+                    return (
+                      <button
+                        key={cat.id}
+                        onClick={() => setSelected(cat.id)}
+                        className={`px-5 sm:px-6 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm tracking-tight transition-all duration-200 ${
+                          active
+                            ? "bg-[#09090B] text-white shadow-sm"
+                            : "text-[#09090B]/75 hover:text-[#09090B] hover:bg-white"
+                        }`}
+                      >
+                        {cat.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <DimVisualStage
+                activeSlideId={activeSlideId}
+                aspectClass="aspect-[16/9]"
+                reactToGlobalClicks={false}
+              />
+            </div>
+          </div>
         </MotionReveal>
 
-        {/* 3 Clean Filter Tabs */}
-        <div className="py-7 sm:py-9">
-          <div className="inline-flex items-center gap-1 p-1 rounded-2xl bg-[#F4F4F6] border border-[#E4E4E7]">
-            {CATEGORIES.map((cat) => {
-              const active = selected === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => setSelected(cat.id)}
-                  className={`px-5 sm:px-6 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm tracking-tight transition-all duration-200 ${
-                    active
-                      ? "bg-[#09090B] text-white shadow-sm"
-                      : "text-[#09090B]/75 hover:text-[#09090B] hover:bg-white"
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
         {/* 6 Equal Boxes — Balanced Inner Alignment */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-5 sm:gap-6 pt-10 sm:pt-12">
           {filtered.map((service, idx) => (
             <MotionReveal key={service.id} delay={idx * 0.04} className="h-full">
               <Link

@@ -6,13 +6,12 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { RequestModal } from "@/components/RequestModal";
 import { MotionReveal } from "@/components/MotionReveal";
-import { BrandLogo } from "@/components/BrandLogo";
+import { DimVisualStage } from "@/components/DimVisualStage";
 import {
   OfferIllustration,
   getServiceIllustration,
   type IllustrationKind,
 } from "@/components/OfferIllustration";
-import { HeroScene } from "@/components/SceneIllustration";
 
 interface HomeClientProps {
   services: any[];
@@ -76,21 +75,24 @@ export default function HomeClient({
       ══════════════════════════════════════════════════ */}
       <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-24 sm:pt-32 lg:pt-36 pb-16 sm:pb-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-6 sm:mb-8"
+              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-dim-surface border border-dim-line mb-6 sm:mb-8"
             >
-              <BrandLogo size="lg" href={null} />
+              <span className="w-2 h-2 rounded-full dim-gradient-bg animate-pulse" />
+              <span className="font-heading font-bold text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#09090B]">
+                AGENCE DIGITALE
+              </span>
             </motion.div>
 
             <motion.h1
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display font-black text-[38px] sm:text-[56px] lg:text-[66px] xl:text-[74px] leading-[1.0] tracking-[-0.035em] text-[#09090B] uppercase"
+              className="font-display font-black text-[38px] sm:text-[54px] lg:text-[62px] xl:text-[72px] leading-[1.0] tracking-[-0.035em] text-[#09090B] uppercase"
             >
               <span className="block">CRÉER.</span>
               <span className="block">ACQUÉRIR.</span>
@@ -133,9 +135,9 @@ export default function HomeClient({
             </motion.div>
           </div>
 
-          {/* Interface Illustration */}
-          <div className="lg:col-span-5">
-            <HeroScene className="w-full max-w-[440px] mx-auto h-auto" />
+          {/* Looping & Click-Reactive Theme 2 & 4 Visual Stage */}
+          <div className="lg:col-span-6">
+            <DimVisualStage aspectClass="aspect-[16/10]" />
           </div>
         </div>
       </section>
@@ -236,19 +238,26 @@ export default function HomeClient({
       <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-20 sm:pb-28">
         <MotionReveal>
           <div className="rounded-3xl bg-[#09090B] text-white p-7 sm:p-14 flex flex-col sm:flex-row sm:items-center justify-between gap-7 relative overflow-hidden">
-            <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full dim-gradient-bg opacity-25 blur-3xl pointer-events-none" />
+            {/* Theme 4 continuous floating crystal light background */}
+            <img
+              src="/images/cta-dim-dark.jpg"
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover opacity-45 animate-dim-drift pointer-events-none"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#09090B]/90 via-[#09090B]/65 to-[#09090B]/40 pointer-events-none" />
 
             <div className="relative z-10 flex items-center gap-4">
               <img
                 src="/brand/icon-dim.jpg"
                 alt="DIM"
-                className="w-11 h-11 sm:w-12 sm:h-12 aspect-square object-contain rounded-xl shrink-0"
+                className="w-11 h-11 sm:w-12 sm:h-12 aspect-square object-contain rounded-xl shrink-0 shadow-lg"
               />
               <div>
                 <h2 className="font-display font-black text-2xl sm:text-4xl tracking-[-0.03em] uppercase leading-none">
                   LANCEZ<span className="dim-gradient-text">.</span>
                 </h2>
-                <p className="mt-1.5 font-heading font-medium text-xs sm:text-sm text-white/65">
+                <p className="mt-1.5 font-heading font-medium text-xs sm:text-sm text-white/75">
                   Votre projet en 1 clic.
                 </p>
               </div>

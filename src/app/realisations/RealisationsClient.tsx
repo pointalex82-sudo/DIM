@@ -160,13 +160,19 @@ export default function RealisationsClient({
 
           <MotionReveal>
             <div className="rounded-3xl bg-[#09090B] text-white p-7 sm:p-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6 relative overflow-hidden">
-              <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full dim-gradient-bg opacity-25 blur-3xl pointer-events-none" />
+              <img
+                src="/images/cta-dim-dark.jpg"
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover opacity-45 animate-dim-drift pointer-events-none"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#09090B]/90 via-[#09090B]/65 to-[#09090B]/40 pointer-events-none" />
 
               <div className="relative z-10 flex items-center gap-4">
                 <img
                   src="/brand/icon-dim.jpg"
                   alt="DIM"
-                  className="w-11 h-11 sm:w-12 sm:h-12 aspect-square object-contain rounded-xl shrink-0"
+                  className="w-11 h-11 sm:w-12 sm:h-12 aspect-square object-contain rounded-xl shrink-0 shadow-lg"
                 />
                 <h3 className="font-display font-black text-xl sm:text-3xl tracking-tight uppercase">
                   LANCEZ AVEC DIM<span className="dim-gradient-text">.</span>
