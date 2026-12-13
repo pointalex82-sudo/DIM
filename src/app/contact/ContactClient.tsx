@@ -124,7 +124,7 @@ export default function ContactClient({ settings, services }: ContactClientProps
   };
 
   return (
-    <div className="bg-white text-[#09090B] pt-24 sm:pt-32 pb-16 sm:pb-24">
+    <div className="bg-transparent text-[#09090B] pt-24 sm:pt-32 pb-16 sm:pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         {/* Giant 1-word header */}
         <MotionReveal className="pt-4 sm:pt-6 pb-6 sm:pb-10 border-b border-dim-line sm:border-b-2 flex items-end justify-between gap-4">

@@ -147,11 +147,35 @@ body {
   animation: dim-beam-sweep 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* Infinite circulating Theme 4 gallery ribbon */
+@keyframes dim-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.dim-marquee-track {
+  animation: dim-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.dim-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.dim-marquee-boost {
+  filter: drop-shadow(0 14px 36px rgba(143, 18, 230, 0.28));
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-dim-drift,
   .dim-click-ring,
   .dim-click-core,
-  .dim-beam-sweep {
+  .dim-beam-sweep,
+  .dim-marquee-track {
     animation: none !important;
   }
 }

@@ -18,28 +18,25 @@ const VALUES = [
 
 export default function AboutPage() {
   return (
-    <div className="bg-white text-[#09090B] pt-24 sm:pt-32 pb-20 sm:pb-32">
+    <div className="bg-transparent text-[#09090B] pt-24 sm:pt-32 pb-20 sm:pb-32">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        {/* Hero + Looping Theme 2 & 4 Visual Stage (Zero duplicate logo) */}
+        {/* Hero + Expansive Full-Width Theme 4 & 2 Stage */}
         <MotionReveal className="pb-12 sm:pb-16 border-b border-dim-line">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-6">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-dim-surface border border-dim-line font-heading font-bold text-[11px] uppercase tracking-[0.16em] mb-6">
-                <span className="w-1.5 h-1.5 rounded-full dim-gradient-bg" />
-                À PROPOS
-              </span>
+          <div className="mb-8 sm:mb-10">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 backdrop-blur-md border border-dim-line font-heading font-bold text-[11px] uppercase tracking-[0.16em] mb-5">
+              <span className="w-1.5 h-1.5 rounded-full dim-gradient-bg" />
+              À PROPOS
+            </span>
 
-              <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl tracking-[-0.035em] leading-[1.0] uppercase">
-                VISER.<br />
-                PILOTER.<br />
+            <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl tracking-[-0.035em] leading-[1.0] uppercase">
+              VISER. PILOTER.{" "}
+              <span className="block sm:inline">
                 GRANDIR<span className="dim-gradient-text">.</span>
-              </h1>
-            </div>
-
-            <div className="lg:col-span-6">
-              <DimVisualStage initialIndex={4} aspectClass="aspect-[16/10]" />
-            </div>
+              </span>
+            </h1>
           </div>
+
+          <DimVisualStage initialIndex={3} variant="banner" />
         </MotionReveal>
 
         {/* Mission & Vision — Equal Boxes */}

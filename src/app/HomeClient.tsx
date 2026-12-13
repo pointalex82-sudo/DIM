@@ -7,6 +7,7 @@ import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { RequestModal } from "@/components/RequestModal";
 import { MotionReveal } from "@/components/MotionReveal";
 import { DimVisualStage } from "@/components/DimVisualStage";
+import { DimThemeRibbon } from "@/components/DimThemeRibbon";
 import {
   OfferIllustration,
   getServiceIllustration,
@@ -69,18 +70,18 @@ export default function HomeClient({
   };
 
   return (
-    <div className="bg-white text-[#09090B]">
+    <div className="bg-transparent text-[#09090B]">
       {/* ══════════════════════════════════════════════════
-          1. HERO — Montserrat Adapté à l'Écran + Illustration Interface
+          1. HERO — Typographie Monumentale + Grande Scène Cinématique Thèmes 4 & 2
       ══════════════════════════════════════════════════ */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-24 sm:pt-32 lg:pt-36 pb-16 sm:pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-6">
+      <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-24 sm:pt-32 lg:pt-36 pb-12 sm:pb-20">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 lg:gap-12 mb-10 sm:mb-14">
+          <div>
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-dim-surface border border-dim-line mb-6 sm:mb-8"
+              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-dim-line mb-6"
             >
               <span className="w-2 h-2 rounded-full dim-gradient-bg animate-pulse" />
               <span className="font-heading font-bold text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#09090B]">
@@ -92,7 +93,7 @@ export default function HomeClient({
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display font-black text-[38px] sm:text-[54px] lg:text-[62px] xl:text-[72px] leading-[1.0] tracking-[-0.035em] text-[#09090B] uppercase"
+              className="font-display font-black text-[38px] sm:text-[58px] lg:text-[70px] xl:text-[78px] leading-[0.98] tracking-[-0.038em] text-[#09090B] uppercase"
             >
               <span className="block">CRÉER.</span>
               <span className="block">ACQUÉRIR.</span>
@@ -100,46 +101,53 @@ export default function HomeClient({
                 DOMINER<span className="dim-gradient-text">.</span>
               </span>
             </motion.h1>
+          </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-8 sm:mt-11 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3.5"
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+            className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3.5 lg:pb-2"
+          >
+            <button
+              onClick={() => openRequest()}
+              className="col-span-2 sm:col-span-1 group px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#09090B] hover:dim-gradient-bg text-white font-heading font-bold text-sm sm:text-[15px] inline-flex items-center justify-center gap-2 shadow-lg transition-all duration-300 hover:scale-[1.02]"
             >
-              <button
-                onClick={() => openRequest()}
-                className="col-span-2 sm:col-span-1 group px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#09090B] hover:dim-gradient-bg text-white font-heading font-bold text-sm sm:text-[15px] inline-flex items-center justify-center gap-2 transition-all duration-300 hover:scale-[1.02]"
-              >
-                <span>Démarrer</span>
-                <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </button>
+              <span>Démarrer</span>
+              <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
 
-              <Link
-                href="/services"
-                className="group px-5 sm:px-7 py-3 sm:py-4 rounded-full border border-[#09090B] sm:border-2 text-[#09090B] hover:bg-[#09090B] hover:text-white font-heading font-bold text-xs sm:text-[15px] inline-flex items-center justify-center gap-1.5 transition-all duration-300"
-              >
-                <span>Services</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
+            <Link
+              href="/services"
+              className="group px-5 sm:px-7 py-3 sm:py-4 rounded-full bg-white/85 backdrop-blur-md border border-[#09090B] sm:border-2 text-[#09090B] hover:bg-[#09090B] hover:text-white font-heading font-bold text-xs sm:text-[15px] inline-flex items-center justify-center gap-1.5 transition-all duration-300"
+            >
+              <span>Services</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
 
-              <a
-                href={`https://wa.me/${whatsapp}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-5 sm:px-6 py-3 sm:py-4 rounded-full bg-dim-surface hover:bg-[#25D366] hover:text-white text-[#09090B] font-heading font-bold text-xs sm:text-[15px] inline-flex items-center justify-center gap-1.5 transition-all duration-300"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp</span>
-              </a>
-            </motion.div>
-          </div>
-
-          {/* Looping & Click-Reactive Theme 2 & 4 Visual Stage */}
-          <div className="lg:col-span-6">
-            <DimVisualStage aspectClass="aspect-[16/10]" />
-          </div>
+            <a
+              href={`https://wa.me/${whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 sm:px-6 py-3 sm:py-4 rounded-full bg-white/85 backdrop-blur-md border border-dim-line hover:bg-[#25D366] hover:border-[#25D366] hover:text-white text-[#09090B] font-heading font-bold text-xs sm:text-[15px] inline-flex items-center justify-center gap-1.5 transition-all duration-300"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>WhatsApp</span>
+            </a>
+          </motion.div>
         </div>
+
+        {/* Full-width Expansive Creative Cinema Stage (Theme 4 Obsidian + Theme 2 Glass) */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <DimVisualStage
+            variant="cinema"
+            onActionClick={() => openRequest()}
+          />
+        </motion.div>
       </section>
 
       {/* ══════════════════════════════════════════════════
@@ -181,6 +189,11 @@ export default function HomeClient({
           ))}
         </div>
       </section>
+
+      {/* ══════════════════════════════════════════════════
+          2B. RUBAN CRÉATIF THÈME 4 EN CIRCULATION CONTINUE
+      ══════════════════════════════════════════════════ */}
+      <DimThemeRibbon />
 
       {/* ══════════════════════════════════════════════════
           3. LES 6 SERVICES — 1 Ligne = 1 Illustration · 1 Message · 1 Clic

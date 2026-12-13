@@ -82,13 +82,13 @@ export default function CoachingClient({
   }, [coachingServices, selectedTrack]);
 
   return (
-    <div className="bg-white text-[#09090B] pt-24 sm:pt-32 pb-20 sm:pb-32">
+    <div className="bg-transparent text-[#09090B] pt-24 sm:pt-32 pb-20 sm:pb-32">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        {/* Header + Looping Theme 4 & 2 Visual Stage */}
+        {/* Header + Expansive Full-Width Theme 4 Visual Stage */}
         <MotionReveal className="pb-10 sm:pb-14 border-b border-dim-line">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <div className="lg:col-span-6">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-dim-surface border border-dim-line font-heading font-bold text-[11px] uppercase tracking-[0.16em] mb-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8 sm:mb-10">
+            <div>
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 backdrop-blur-md border border-dim-line font-heading font-bold text-[11px] uppercase tracking-[0.16em] mb-4">
                 <span className="w-1.5 h-1.5 rounded-full dim-gradient-bg" />
                 FORMATIONS & IA
               </span>
@@ -96,22 +96,22 @@ export default function CoachingClient({
               <h1 className="font-display font-black text-3xl sm:text-5xl lg:text-6xl tracking-[-0.035em] leading-none uppercase">
                 COACHING<span className="dim-gradient-text">.</span>
               </h1>
-
-              <div className="mt-7 sm:mt-9">
-                <button
-                  onClick={() => openModal()}
-                  className="group px-7 sm:px-8 py-3.5 rounded-full bg-[#09090B] hover:dim-gradient-bg text-white font-heading font-bold text-sm inline-flex items-center gap-2 transition-all duration-300"
-                >
-                  <span>Réserver</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </button>
-              </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <DimVisualStage initialIndex={1} aspectClass="aspect-[16/9]" />
-            </div>
+            <button
+              onClick={() => openModal()}
+              className="group px-7 sm:px-8 py-3.5 rounded-full bg-[#09090B] hover:dim-gradient-bg text-white font-heading font-bold text-sm inline-flex items-center gap-2 transition-all duration-300 self-start sm:self-auto shrink-0"
+            >
+              <span>Réserver</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </button>
           </div>
+
+          <DimVisualStage
+            initialIndex={0}
+            variant="banner"
+            onActionClick={() => openModal()}
+          />
         </MotionReveal>
 
         {/* 4 Strictly Equal Track Boxes — Perfectly Fitted Inside Each Case */}

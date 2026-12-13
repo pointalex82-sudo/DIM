@@ -70,7 +70,7 @@ export default function RealisationsClient({
   };
 
   return (
-    <div className="bg-white text-[#09090B] pt-24 sm:pt-32 pb-20 sm:pb-32">
+    <div className="bg-transparent text-[#09090B] pt-24 sm:pt-32 pb-20 sm:pb-32">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         {/* Header */}
         <MotionReveal className="pb-8 sm:pb-12 border-b border-dim-line flex items-end justify-between gap-4">

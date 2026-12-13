@@ -45,11 +45,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className="bg-white">
-      <body className="min-h-screen flex flex-col bg-white text-[#09090B] antialiased selection:bg-[#09090B] selection:text-white font-sans">
+      <body className="min-h-screen flex flex-col bg-white text-[#09090B] antialiased selection:bg-[#09090B] selection:text-white font-sans relative">
         <DimClickAura />
         <Navbar />
-        <main className="flex-grow">{children}</main>
-        <Footer />
+        <main className="flex-grow relative z-10">{children}</main>
+        <div className="relative z-10">
+          <Footer />
+        </div>
         <WhatsAppButton />
       </body>
     </html>
