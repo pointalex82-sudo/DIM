@@ -1,29 +1,20 @@
 import React from "react";
-import prisma from "@/lib/prisma";
 import RealisationsClient from "./RealisationsClient";
+import { PORTFOLIO, SERVICES } from "@/data/dim-data";
 
 export const metadata = {
-  title: "Nos Réalisations & Portfolio | DIM",
+  title: "Projets & Réalisations | DIM",
   description:
-    "Découvrez les projets web, campagnes publicitaires et identités de marque conçus par Digital Influence Marketing (DIM).",
+    "Découvrez les projets de Digital Influence Marketing (DIM) et lancez le vôtre en 1 clic.",
 };
 
-export const revalidate = 0;
-
-export default async function RealisationsPage() {
-  const portfolio = await prisma.portfolioItem.findMany({
-    where: { isActive: true },
-    orderBy: { order: "asc" },
-  });
-
-  const allServicesOptions = await prisma.service.findMany({
-    where: { isActive: true },
-    select: { id: true, title: true },
-    orderBy: { order: "asc" },
-  });
+export default function RealisationsPage() {
+  const allServicesOptions = SERVICES.map((s) => ({ id: s.id, title: s.title }));
 
   return (
-    <RealisationsClient initialPortfolio={portfolio} availableServices={allServicesOptions} />
+    <RealisationsClient
+      initialPortfolio={PORTFOLIO}
+      availableServices={allServicesOptions}
+    />
   );
 }
-

@@ -1,36 +1,16 @@
 import React from "react";
-import prisma from "@/lib/prisma";
 import HomeClient from "./HomeClient";
+import { SERVICES, PORTFOLIO, SITE_SETTINGS } from "@/data/dim-data";
 
-export const revalidate = 0;
-
-export default async function HomePage() {
-  const [services, portfolio, settings, allServicesOptions] = await Promise.all([
-    prisma.service.findMany({
-      where: { isActive: true },
-      orderBy: { order: "asc" },
-      take: 6,
-    }),
-    prisma.portfolioItem.findMany({
-      where: { isActive: true },
-      orderBy: { order: "asc" },
-      take: 4,
-    }),
-    prisma.siteSettings.findUnique({
-      where: { id: "default" },
-    }),
-    prisma.service.findMany({
-      where: { isActive: true },
-      select: { id: true, title: true },
-      orderBy: { order: "asc" },
-    }),
-  ]);
+export default function HomePage() {
+  const topServices = SERVICES.slice(0, 6);
+  const allServicesOptions = SERVICES.map((s) => ({ id: s.id, title: s.title }));
 
   return (
     <HomeClient
-      services={services}
-      portfolio={portfolio}
-      settings={settings}
+      services={topServices}
+      portfolio={PORTFOLIO.slice(0, 4)}
+      settings={SITE_SETTINGS}
       availableServices={allServicesOptions}
     />
   );

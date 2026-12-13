@@ -14,6 +14,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_APP_URL || "https://digitalinfluencemarketing.com"
   ),
+  icons: {
+    icon: "/brand/logo-dim.jpg",
+    apple: "/brand/logo-dim.jpg",
+  },
   openGraph: {
     type: "website",
     locale: "fr_FR",
@@ -21,6 +25,11 @@ export const metadata: Metadata = {
     title: "DIM — Digital Influence Marketing",
     description: "Web · Ads · Vente · Coaching IA",
     siteName: "DIM",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "DIM — Digital Influence Marketing",
+    description: "Web · Ads · Vente · Coaching IA",
   },
   robots: {
     index: true,

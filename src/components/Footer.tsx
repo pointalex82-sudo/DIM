@@ -2,8 +2,9 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Instagram, Linkedin } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
+import { SITE_SETTINGS } from "@/data/dim-data";
 
 export function Footer() {
   return (
@@ -30,15 +31,35 @@ export function Footer() {
             </Link>
           </div>
 
-          <a
-            href="https://wa.me/22896065418"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-[#09090B] font-heading font-bold text-base hover:bg-[#09090B] hover:text-white transition-colors"
-          >
-            <span>WhatsApp</span>
-            <ArrowUpRight className="w-5 h-5" />
-          </a>
+          <div className="flex items-center gap-2.5">
+            <a
+              href={SITE_SETTINGS.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram DIM"
+              className="w-11 h-11 rounded-full border-2 border-[#09090B] flex items-center justify-center hover:bg-[#09090B] hover:text-white transition-colors"
+            >
+              <Instagram className="w-5 h-5" />
+            </a>
+            <a
+              href={SITE_SETTINGS.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn DIM"
+              className="w-11 h-11 rounded-full border-2 border-[#09090B] flex items-center justify-center hover:bg-[#09090B] hover:text-white transition-colors"
+            >
+              <Linkedin className="w-5 h-5" />
+            </a>
+            <a
+              href={`https://wa.me/${SITE_SETTINGS.whatsappDigits}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border-2 border-[#09090B] font-heading font-bold text-base hover:bg-[#09090B] hover:text-white transition-colors"
+            >
+              <span>WhatsApp</span>
+              <ArrowUpRight className="w-5 h-5" />
+            </a>
+          </div>
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm sm:text-base font-heading font-bold text-[#09090B]">
@@ -52,8 +73,11 @@ export function Footer() {
               +228 96065418
             </a>
             <span className="opacity-30">·</span>
-            <a href="mailto:dimagncy82@gmail.com" className="hover:dim-gradient-text transition-colors">
-              dimagncy82@gmail.com
+            <a
+              href={`mailto:${SITE_SETTINGS.email}`}
+              className="hover:dim-gradient-text transition-colors"
+            >
+              {SITE_SETTINGS.email}
             </a>
           </div>
         </div>

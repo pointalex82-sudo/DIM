@@ -332,6 +332,41 @@ export default function HomeClient({
       )}
 
       {/* ══════════════════════════════════════════════════
+          5B. MÉTHODE — 3 Étapes, 3 Rectangles Égaux
+      ══════════════════════════════════════════════════ */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+        <MotionReveal className="mb-10">
+          <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.04em] uppercase text-[#09090B]">
+            MÉTHODE<span className="dim-gradient-text">.</span>
+          </h2>
+        </MotionReveal>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 auto-rows-fr gap-4 sm:gap-5">
+          {[
+            { num: "01", title: "ÉCHANGE", tag: "Besoin · Objectif" },
+            { num: "02", title: "STRATÉGIE", tag: "Plan · Exécution" },
+            { num: "03", title: "RÉSULTATS", tag: "Croissance · Suivi" },
+          ].map((step, idx) => (
+            <MotionReveal key={step.num} delay={idx * 0.07} className="h-full">
+              <div className="dim-tile h-full rounded-3xl p-6 sm:p-8 min-h-[160px] sm:min-h-[195px] flex flex-col justify-between overflow-hidden">
+                <span className="font-heading font-bold text-sm tracking-widest opacity-55">
+                  {step.num}
+                </span>
+                <div className="mt-5">
+                  <h3 className="font-display font-extrabold text-[22px] sm:text-[26px] lg:text-[28px] tracking-[-0.03em] leading-tight whitespace-nowrap">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 font-heading font-bold text-sm uppercase tracking-wider opacity-65">
+                    {step.tag}
+                  </p>
+                </div>
+              </div>
+            </MotionReveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════
           6. MONUMENTAL 1-CLICK CTA
       ══════════════════════════════════════════════════ */}
       <section className="max-w-7xl mx-auto px-5 sm:px-8 pb-24">

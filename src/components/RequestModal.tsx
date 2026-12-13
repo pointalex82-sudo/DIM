@@ -1,7 +1,23 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { X, ArrowUpRight, Check, MessageCircle, AlertCircle, ChevronDown } from "lucide-react";
+import {
+  X,
+  ArrowUpRight,
+  Check,
+  MessageCircle,
+  AlertCircle,
+  ChevronDown,
+  FileDown,
+  Mail,
+  FileText,
+} from "lucide-react";
+import { SITE_SETTINGS } from "@/data/dim-data";
+import {
+  downloadPdfFile,
+  sharePdfViaWhatsApp,
+  sendSummaryViaMail,
+} from "@/lib/shareDocument";
 
 interface ServiceOption {
   id: string;
@@ -14,6 +30,13 @@ interface RequestModalProps {
   initialServiceId?: string;
   initialServiceName?: string;
   availableServices?: ServiceOption[];
+}
+
+interface GeneratedDoc {
+  reference: string;
+  fileName: string;
+  pdfBase64: string;
+  emailSent: boolean;
 }
 
 export function RequestModal({
@@ -30,10 +53,11 @@ export function RequestModal({
   const [serviceId, setServiceId] = useState(initialServiceId);
   const [serviceName, setServiceName] = useState(initialServiceName);
   const [needDesc, setNeedDesc] = useState("");
+  const [website, setWebsite] = useState(""); // invisible honeypot
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
+  const [generatedDoc, setGeneratedDoc] = useState<GeneratedDoc | null>(null);
 
   useEffect(() => {
     setServiceId(initialServiceId || "");
@@ -41,6 +65,16 @@ export function RequestModal({
   }, [initialServiceId, initialServiceName, isOpen]);
 
   if (!isOpen) return null;
+
+  const effectiveServiceName = (() => {
+    const found = availableServices.find((s) => s.id === serviceId);
+    return found ? found.title : serviceName || "Nouveau Projet DIM";
+  })();
+
+  const buildSummaryText = (ref: string) =>
+    `Bonjour DIM !\nVoici ma fiche projet (${ref})\n\n• Prestation : ${effectiveServiceName}\n• Nom : ${fullName}\n${
+      company ? `• Entreprise : ${company}\n` : ""
+    }• Email : ${email}\n• WhatsApp : ${phone}\n• Objectif : ${needDesc}`;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -53,11 +87,6 @@ export function RequestModal({
 
     setLoading(true);
     try {
-      const selectedObj = availableServices.find((s) => s.id === serviceId);
-      const effectiveServiceName = selectedObj
-        ? selectedObj.title
-        : serviceName || "Demande";
-
       const res = await fetch("/api/requests", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -69,12 +98,18 @@ export function RequestModal({
           serviceId: serviceId || null,
           serviceName: effectiveServiceName,
           needDesc,
+          website,
         }),
       });
 
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Erreur d'envoi.");
-      setSuccess(true);
+      setGeneratedDoc({
+        reference: data.reference,
+        fileName: data.fileName,
+        pdfBase64: data.pdfBase64,
+        emailSent: Boolean(data.emailSent),
+      });
     } catch (err: any) {
       setError(err.message || "Erreur.");
     } finally {
@@ -82,11 +117,25 @@ export function RequestModal({
     }
   };
 
-  const handleWhatsApp = () => {
-    const text = encodeURIComponent(
-      `Bonjour DIM ! Demande : ${serviceName || "Projet"}\nNom : ${fullName}\nTel : ${phone}`
-    );
-    window.open(`https://wa.me/22896065418?text=${text}`, "_blank");
+  const handleWhatsAppSend = async () => {
+    if (!generatedDoc) return;
+    await sharePdfViaWhatsApp({
+      base64: generatedDoc.pdfBase64,
+      fileName: generatedDoc.fileName,
+      whatsappDigits: SITE_SETTINGS.whatsappDigits,
+      summaryText: buildSummaryText(generatedDoc.reference),
+    });
+  };
+
+  const handleMailSend = () => {
+    if (!generatedDoc) return;
+    sendSummaryViaMail({
+      base64: generatedDoc.pdfBase64,
+      fileName: generatedDoc.fileName,
+      toEmail: SITE_SETTINGS.email,
+      subject: `[DIM · ${generatedDoc.reference}] ${effectiveServiceName} — ${fullName}`,
+      bodyText: `${buildSummaryText(generatedDoc.reference)}\n\n(Fiche PDF téléchargée : ${generatedDoc.fileName} — à joindre à cet e-mail.)`,
+    });
   };
 
   return (
@@ -104,26 +153,60 @@ export function RequestModal({
             <X className="w-5 h-5" />
           </button>
 
-          {success ? (
-            <div className="py-10 text-center flex flex-col items-center">
-              <div className="w-20 h-20 rounded-3xl dim-gradient-bg text-white flex items-center justify-center mb-6 shadow-xl">
-                <Check className="w-10 h-10 stroke-[3]" />
+          {generatedDoc ? (
+            <div className="py-6 text-center flex flex-col items-center">
+              <div className="w-16 h-16 rounded-2xl dim-gradient-bg text-white flex items-center justify-center mb-5 shadow-xl">
+                <Check className="w-9 h-9 stroke-[3]" />
               </div>
-              <h3 className="font-display font-extrabold text-4xl tracking-tight text-[#09090B]">
-                REÇU<span className="dim-gradient-text">.</span>
-              </h3>
-              <p className="mt-3 px-4 py-1.5 rounded-full bg-dim-surface font-heading font-bold text-sm uppercase tracking-wider text-[#09090B]">
-                Réponse sous 24h
-              </p>
 
-              <button
-                onClick={handleWhatsApp}
-                className="mt-8 w-full py-4 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-heading font-bold text-base sm:text-lg flex items-center justify-center gap-2.5 shadow-lg transition-all"
-              >
-                <MessageCircle className="w-5 h-5" />
-                <span>Continuer sur WhatsApp</span>
-                <ArrowUpRight className="w-5 h-5" />
-              </button>
+              <h3 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-[#09090B]">
+                FICHE PRÊTE<span className="dim-gradient-text">.</span>
+              </h3>
+
+              {/* Styled PDF Document Preview Pill */}
+              <div className="mt-4 inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-dim-surface border border-dim-line text-sm font-heading font-bold text-[#09090B]">
+                <FileText className="w-4 h-4 text-dim-pink shrink-0" />
+                <span className="truncate max-w-[240px] sm:max-w-[320px]">
+                  {generatedDoc.fileName}
+                </span>
+              </div>
+
+              {generatedDoc.emailSent && (
+                <p className="mt-2.5 text-xs font-heading font-bold uppercase tracking-wider text-emerald-600">
+                  Copie envoyée à {SITE_SETTINGS.email}
+                </p>
+              )}
+
+              <div className="mt-7 w-full space-y-3">
+                <button
+                  onClick={handleWhatsAppSend}
+                  className="w-full py-4 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-heading font-bold text-base sm:text-lg flex items-center justify-center gap-2.5 shadow-lg transition-all"
+                >
+                  <MessageCircle className="w-5 h-5" />
+                  <span>Envoyer sur WhatsApp</span>
+                  <ArrowUpRight className="w-5 h-5" />
+                </button>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    onClick={handleMailSend}
+                    className="w-full py-3.5 rounded-2xl bg-[#09090B] hover:dim-gradient-bg text-white font-heading font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all"
+                  >
+                    <Mail className="w-4 h-4" />
+                    <span>Envoyer par Mail</span>
+                  </button>
+
+                  <button
+                    onClick={() =>
+                      downloadPdfFile(generatedDoc.pdfBase64, generatedDoc.fileName)
+                    }
+                    className="w-full py-3.5 rounded-2xl border-2 border-[#09090B] text-[#09090B] hover:bg-[#09090B] hover:text-white font-heading font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all"
+                  >
+                    <FileDown className="w-4 h-4" />
+                    <span>Télécharger PDF</span>
+                  </button>
+                </div>
+              </div>
             </div>
           ) : (
             <div>
@@ -152,6 +235,18 @@ export function RequestModal({
               )}
 
               <form onSubmit={handleSubmit} className="space-y-4">
+                {/* Invisible anti-spam honeypot */}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                  className="hidden"
+                  aria-hidden="true"
+                />
+
                 {availableServices.length > 0 && (
                   <div>
                     <label className="block font-heading font-bold text-xs uppercase tracking-[0.14em] text-[#09090B] mb-2">
@@ -256,9 +351,9 @@ export function RequestModal({
                   <button
                     type="submit"
                     disabled={loading}
-                    className="group w-full py-4 sm:py-4.5 rounded-2xl bg-[#09090B] hover:dim-gradient-bg text-white font-heading font-bold text-base sm:text-lg flex items-center justify-center gap-2 shadow-lg transition-all duration-300 disabled:opacity-50"
+                    className="group w-full py-4 rounded-2xl bg-[#09090B] hover:dim-gradient-bg text-white font-heading font-bold text-base sm:text-lg flex items-center justify-center gap-2 shadow-lg transition-all duration-300 disabled:opacity-50"
                   >
-                    <span>{loading ? "Envoi..." : "Envoyer"}</span>
+                    <span>{loading ? "Génération de la fiche..." : "Générer ma fiche & Envoyer"}</span>
                     {!loading && (
                       <ArrowUpRight className="w-5 h-5 stroke-[2.5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     )}

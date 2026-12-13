@@ -1,25 +1,14 @@
 import React from "react";
-import prisma from "@/lib/prisma";
 import ContactClient from "./ContactClient";
+import { SERVICES, SITE_SETTINGS } from "@/data/dim-data";
 
 export const metadata = {
   title: "Contact & Devis | Digital Influence Marketing (DIM)",
   description:
-    "Contactez l'équipe de Digital Influence Marketing pour discuter de votre projet digital, demander un devis ou initier un accompagnement.",
+    "Contactez Digital Influence Marketing pour démarrer votre projet : WhatsApp, téléphone ou fiche projet PDF.",
 };
 
-export const revalidate = 0;
-
-export default async function ContactPage() {
-  const [settings, services] = await Promise.all([
-    prisma.siteSettings.findUnique({ where: { id: "default" } }),
-    prisma.service.findMany({
-      where: { isActive: true },
-      select: { id: true, title: true },
-      orderBy: { order: "asc" },
-    }),
-  ]);
-
-  return <ContactClient settings={settings} services={services} />;
+export default function ContactPage() {
+  const services = SERVICES.map((s) => ({ id: s.id, title: s.title }));
+  return <ContactClient settings={SITE_SETTINGS} services={services} />;
 }
-

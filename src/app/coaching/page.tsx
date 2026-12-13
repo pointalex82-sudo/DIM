@@ -1,29 +1,18 @@
 import React from "react";
-import prisma from "@/lib/prisma";
 import CoachingClient from "./CoachingClient";
+import { SERVICES } from "@/data/dim-data";
 
 export const metadata = {
   title: "Coaching & Formations Digitales | DIM",
   description:
-    "Développez les compétences numériques d'élite de vos équipes : Coaching Facebook Ads, Intégration de l'Intelligence Artificielle et Maîtrise des Outils Digitaux.",
+    "Coaching Facebook Ads, Intégration de l'Intelligence Artificielle, Outils Numériques et Création de Contenu.",
 };
 
-export const revalidate = 0;
-
-export default async function CoachingPage() {
-  const coachingServices = await prisma.service.findMany({
-    where: {
-      category: "Coaching & Accompagnement",
-      isActive: true,
-    },
-    orderBy: { order: "asc" },
-  });
-
-  const allServicesOptions = await prisma.service.findMany({
-    where: { isActive: true },
-    select: { id: true, title: true },
-    orderBy: { order: "asc" },
-  });
+export default function CoachingPage() {
+  const coachingServices = SERVICES.filter(
+    (s) => s.category === "Coaching & Accompagnement"
+  );
+  const allServicesOptions = SERVICES.map((s) => ({ id: s.id, title: s.title }));
 
   return (
     <CoachingClient
@@ -32,4 +21,3 @@ export default async function CoachingPage() {
     />
   );
 }
-

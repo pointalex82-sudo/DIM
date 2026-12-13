@@ -1,12 +1,36 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight, Check, MessageCircle, AlertCircle, ChevronDown } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  MessageCircle,
+  AlertCircle,
+  ChevronDown,
+  FileDown,
+  FileText,
+  Mail,
+  Instagram,
+  Linkedin,
+} from "lucide-react";
 import { MotionReveal } from "@/components/MotionReveal";
+import { SITE_SETTINGS } from "@/data/dim-data";
+import {
+  downloadPdfFile,
+  sharePdfViaWhatsApp,
+  sendSummaryViaMail,
+} from "@/lib/shareDocument";
 
 interface ContactClientProps {
   settings: any;
   services: { id: string; title: string }[];
+}
+
+interface GeneratedDoc {
+  reference: string;
+  fileName: string;
+  pdfBase64: string;
+  emailSent: boolean;
 }
 
 export default function ContactClient({ settings, services }: ContactClientProps) {
@@ -16,16 +40,27 @@ export default function ContactClient({ settings, services }: ContactClientProps
   const [phone, setPhone] = useState("");
   const [serviceId, setServiceId] = useState("");
   const [needDesc, setNeedDesc] = useState("");
+  const [website, setWebsite] = useState(""); // invisible honeypot
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
+  const [generatedDoc, setGeneratedDoc] = useState<GeneratedDoc | null>(null);
 
-  const primaryPhone = "+228 79652929";
-  const secondaryPhone = "+228 96065418";
+  const primaryPhone = settings?.primaryPhone || "+228 79652929";
+  const secondaryPhone = settings?.secondaryPhone || "+228 96065418";
   const whatsappDisplay = "+228 96065418";
   const whatsappNumber = (settings?.whatsapp || "22896065418").replace(/[^0-9]/g, "");
-  const emailDisplay = settings?.email || "dimagncy82@gmail.com";
+  const emailDisplay = settings?.email || SITE_SETTINGS.email;
+
+  const selectedServiceName = (() => {
+    const found = services.find((s) => s.id === serviceId);
+    return found ? found.title : "Contact Direct";
+  })();
+
+  const buildSummaryText = (ref: string) =>
+    `Bonjour DIM !\nVoici ma fiche projet (${ref})\n\n• Prestation : ${selectedServiceName}\n• Nom : ${fullName}\n${
+      company ? `• Entreprise : ${company}\n` : ""
+    }• Email : ${email}\n• WhatsApp : ${phone}\n• Objectif : ${needDesc}`;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,9 +73,6 @@ export default function ContactClient({ settings, services }: ContactClientProps
 
     setLoading(true);
     try {
-      const selected = services.find((s) => s.id === serviceId);
-      const serviceName = selected ? selected.title : "Contact Direct";
-
       const res = await fetch("/api/requests", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -50,14 +82,20 @@ export default function ContactClient({ settings, services }: ContactClientProps
           email,
           phone,
           serviceId: serviceId || null,
-          serviceName,
+          serviceName: selectedServiceName,
           needDesc,
+          website,
         }),
       });
 
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Erreur d'envoi.");
-      setSuccess(true);
+      setGeneratedDoc({
+        reference: data.reference,
+        fileName: data.fileName,
+        pdfBase64: data.pdfBase64,
+        emailSent: Boolean(data.emailSent),
+      });
     } catch (err: any) {
       setError(err.message || "Erreur.");
     } finally {
@@ -65,11 +103,25 @@ export default function ContactClient({ settings, services }: ContactClientProps
     }
   };
 
-  const handleWhatsAppDirect = () => {
-    const text = encodeURIComponent(
-      `Bonjour DIM !\nNom : ${fullName}\nEmail : ${email}\nTel : ${phone}`
-    );
-    window.open(`https://wa.me/${whatsappNumber}?text=${text}`, "_blank");
+  const handleWhatsAppSend = async () => {
+    if (!generatedDoc) return;
+    await sharePdfViaWhatsApp({
+      base64: generatedDoc.pdfBase64,
+      fileName: generatedDoc.fileName,
+      whatsappDigits: whatsappNumber,
+      summaryText: buildSummaryText(generatedDoc.reference),
+    });
+  };
+
+  const handleMailSend = () => {
+    if (!generatedDoc) return;
+    sendSummaryViaMail({
+      base64: generatedDoc.pdfBase64,
+      fileName: generatedDoc.fileName,
+      toEmail: emailDisplay,
+      subject: `[DIM · ${generatedDoc.reference}] ${selectedServiceName} — ${fullName}`,
+      bodyText: `${buildSummaryText(generatedDoc.reference)}\n\n(Fiche PDF téléchargée : ${generatedDoc.fileName} — à joindre à cet e-mail.)`,
+    });
   };
 
   return (
@@ -87,7 +139,7 @@ export default function ContactClient({ settings, services }: ContactClientProps
         </MotionReveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-10 sm:pt-12">
-          {/* Left: Direct 1-Click Tiles */}
+          {/* Left: Direct 1-Click Tiles + Socials */}
           <div className="lg:col-span-5 flex flex-col gap-5">
             <MotionReveal>
               <a
@@ -156,34 +208,101 @@ export default function ContactClient({ settings, services }: ContactClientProps
                 </div>
               </a>
             </MotionReveal>
+
+            {/* Social Media Equal Tiles (Instagram + LinkedIn) */}
+            <MotionReveal delay={0.14}>
+              <div className="grid grid-cols-2 auto-rows-fr gap-4">
+                <a
+                  href={SITE_SETTINGS.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="dim-tile rounded-3xl p-6 flex items-center justify-between gap-3"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Instagram className="w-5 h-5 shrink-0" />
+                    <span className="font-heading font-bold text-sm sm:text-base truncate">
+                      Instagram
+                    </span>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 shrink-0" />
+                </a>
+
+                <a
+                  href={SITE_SETTINGS.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="dim-tile rounded-3xl p-6 flex items-center justify-between gap-3"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Linkedin className="w-5 h-5 shrink-0" />
+                    <span className="font-heading font-bold text-sm sm:text-base truncate">
+                      LinkedIn
+                    </span>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 shrink-0" />
+                </a>
+              </div>
+            </MotionReveal>
           </div>
 
-          {/* Right: Luxury Editorial Form Card */}
+          {/* Right: Luxury Editorial Form Card + PDF Document Export */}
           <MotionReveal delay={0.08} className="lg:col-span-7">
             <div className="rounded-[32px] border-2 border-[#E4E4E7] bg-white overflow-hidden shadow-[0_24px_60px_-24px_rgba(9,9,11,0.14)]">
               <div className="h-2 w-full dim-gradient-bg" />
 
               <div className="p-7 sm:p-10">
-                {success ? (
-                  <div className="py-12 text-center flex flex-col items-center">
+                {generatedDoc ? (
+                  <div className="py-8 text-center flex flex-col items-center">
                     <div className="w-20 h-20 rounded-3xl dim-gradient-bg text-white flex items-center justify-center mb-6 shadow-xl">
                       <Check className="w-10 h-10 stroke-[3]" />
                     </div>
-                    <h2 className="font-display font-extrabold text-4xl tracking-tight">
-                      ENVOYÉ<span className="dim-gradient-text">.</span>
+                    <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight">
+                      FICHE PRÊTE<span className="dim-gradient-text">.</span>
                     </h2>
-                    <p className="mt-3 px-4 py-1.5 rounded-full bg-dim-surface font-heading font-bold text-sm uppercase tracking-wider text-[#09090B]">
-                      Réponse sous 24h
-                    </p>
 
-                    <button
-                      onClick={handleWhatsAppDirect}
-                      className="mt-8 px-8 py-4 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-heading font-bold text-base sm:text-lg inline-flex items-center gap-2.5 shadow-lg transition-all"
-                    >
-                      <MessageCircle className="w-5 h-5" />
-                      <span>Continuer sur WhatsApp</span>
-                      <ArrowUpRight className="w-5 h-5" />
-                    </button>
+                    <div className="mt-4 inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-dim-surface border border-dim-line text-sm font-heading font-bold text-[#09090B]">
+                      <FileText className="w-4 h-4 text-dim-pink shrink-0" />
+                      <span className="truncate max-w-[260px] sm:max-w-[360px]">
+                        {generatedDoc.fileName}
+                      </span>
+                    </div>
+
+                    {generatedDoc.emailSent && (
+                      <p className="mt-2.5 text-xs font-heading font-bold uppercase tracking-wider text-emerald-600">
+                        Copie envoyée à {emailDisplay}
+                      </p>
+                    )}
+
+                    <div className="mt-8 w-full max-w-md space-y-3">
+                      <button
+                        onClick={handleWhatsAppSend}
+                        className="w-full py-4 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-heading font-bold text-base sm:text-lg inline-flex items-center justify-center gap-2.5 shadow-lg transition-all"
+                      >
+                        <MessageCircle className="w-5 h-5" />
+                        <span>Envoyer sur WhatsApp</span>
+                        <ArrowUpRight className="w-5 h-5" />
+                      </button>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button
+                          onClick={handleMailSend}
+                          className="w-full py-3.5 rounded-2xl bg-[#09090B] hover:dim-gradient-bg text-white font-heading font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-all"
+                        >
+                          <Mail className="w-4 h-4" />
+                          <span>Envoyer par Mail</span>
+                        </button>
+
+                        <button
+                          onClick={() =>
+                            downloadPdfFile(generatedDoc.pdfBase64, generatedDoc.fileName)
+                          }
+                          className="w-full py-3.5 rounded-2xl border-2 border-[#09090B] text-[#09090B] hover:bg-[#09090B] hover:text-white font-heading font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-all"
+                        >
+                          <FileDown className="w-4 h-4" />
+                          <span>Télécharger PDF</span>
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 ) : (
                   <div>
@@ -195,7 +314,7 @@ export default function ContactClient({ settings, services }: ContactClientProps
                       />
                       <div>
                         <span className="block font-heading font-bold text-xs uppercase tracking-[0.16em] dim-gradient-text">
-                          VOTRE PROJET
+                          FICHE PROJET PDF
                         </span>
                         <h2 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">
                           DÉMARRER<span className="dim-gradient-text">.</span>
@@ -204,6 +323,18 @@ export default function ContactClient({ settings, services }: ContactClientProps
                     </div>
 
                     <form onSubmit={handleSubmit} className="space-y-5">
+                      {/* Invisible anti-spam honeypot */}
+                      <input
+                        type="text"
+                        name="website"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={website}
+                        onChange={(e) => setWebsite(e.target.value)}
+                        className="hidden"
+                        aria-hidden="true"
+                      />
+
                       {error && (
                         <div className="px-4 py-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-bold flex items-center gap-2.5">
                           <AlertCircle className="w-5 h-5 shrink-0" />
@@ -308,7 +439,11 @@ export default function ContactClient({ settings, services }: ContactClientProps
                         disabled={loading}
                         className="group w-full py-4 sm:py-5 rounded-2xl bg-[#09090B] hover:dim-gradient-bg text-white font-heading font-bold text-base sm:text-lg inline-flex items-center justify-center gap-2 shadow-lg transition-all duration-300 disabled:opacity-50"
                       >
-                        <span>{loading ? "Envoi..." : "Envoyer"}</span>
+                        <span>
+                          {loading
+                            ? "Génération de la fiche..."
+                            : "Générer ma fiche & Envoyer"}
+                        </span>
                         {!loading && (
                           <ArrowUpRight className="w-5 h-5 stroke-[2.5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         )}
