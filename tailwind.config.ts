@@ -10,23 +10,23 @@ const config: Config = {
     extend: {
       colors: {
         ink: {
-          DEFAULT: "#1D1D1F",
-          deep: "#09090B",
-          muted: "#6E6E73",
-          subtle: "#86868B",
+          DEFAULT: "#09090B",
+          soft: "#18181B",
+          muted: "#52525B",
+          subtle: "#71717A",
         },
         dim: {
           blue: "#1432FF",
           purple: "#8F12E6",
           pink: "#F200A6",
-          dark: "#1D1D1F",
-          surface: "#F5F5F7",
-          line: "#E8E8ED",
+          dark: "#09090B",
+          surface: "#F4F4F6",
+          line: "#E4E4E7",
         },
       },
       fontFamily: {
         display: ["var(--font-display)", "sans-serif"],
-        heading: ["var(--font-display)", "sans-serif"],
+        heading: ["var(--font-heading)", "sans-serif"],
         sans: ["var(--font-sans)", "sans-serif"],
       },
       backgroundImage: {

@@ -1,12 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Helvetica Neue', sans-serif;
+  --font-display: 'Syne', 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 html {
@@ -16,31 +17,27 @@ html {
 
 body {
   background-color: #FFFFFF;
-  color: #1D1D1F;
+  color: #09090B;
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
 }
 
-/* Subtle minimalist scrollbar */
+/* Custom minimal scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #FFFFFF;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D2D2D7;
+  background: #09090B;
   border-radius: 9999px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #86868B;
-}
 
-/* Official DIM brand gradient accent */
+/* Brand gradient text matching the exact untouched DIM logo */
 .dim-gradient-text {
   background: linear-gradient(135deg, #1432FF 0%, #8F12E6 52%, #F200A6 100%);
   -webkit-background-clip: text;
@@ -52,51 +49,62 @@ body {
   background: linear-gradient(135deg, #1432FF 0%, #8F12E6 52%, #F200A6 100%);
 }
 
-/* Refined Apple-inspired studio surface card */
-.studio-card {
-  background-color: #F5F5F7;
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  transition:
-    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.3s ease;
-}
-
-.studio-card:hover {
-  transform: translateY(-3px);
+/* Interactive editorial Swiss tile: stark white -> bold obsidian black on hover */
+.dim-tile {
   background-color: #FFFFFF;
-  box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.09);
-}
-
-.studio-card-white {
-  background-color: #FFFFFF;
-  border: 1px solid #E8E8ED;
+  color: #09090B;
+  border: 1px solid #E4E4E7;
   transition:
-    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.3s ease;
+    background-color 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.studio-card-white:hover {
-  transform: translateY(-3px);
-  border-color: #D2D2D7;
-  box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.08);
+.dim-tile:hover,
+.dim-tile:active {
+  background-color: #09090B;
+  color: #FFFFFF;
+  border-color: #09090B;
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -18px rgba(20, 50, 255, 0.25), 0 12px 30px -14px rgba(242, 0, 166, 0.22);
 }
 
 @media (hover: none) {
-  .studio-card:hover,
-  .studio-card-white:hover {
+  .dim-tile:hover {
     transform: none;
   }
-  .studio-card:active,
-  .studio-card-white:active {
+  .dim-tile:active {
     transform: scale(0.985);
   }
 }
 
+/* Kinetic marquee */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 24s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbars on horizontal filter rails */
 .scrollbar-none {
   scrollbar-width: none;
 }
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
+

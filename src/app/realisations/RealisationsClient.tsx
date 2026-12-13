@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { ChevronRight, MessageCircle } from "lucide-react";
+import React, { useState, useMemo } from "react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { RequestModal } from "@/components/RequestModal";
 import { MotionReveal } from "@/components/MotionReveal";
 import { SITE_SETTINGS } from "@/data/dim-data";
@@ -12,33 +12,57 @@ interface PortfolioItem {
   title: string;
   category: string;
   description: string;
+  client?: string | null;
+  results?: string | null;
   coverImage: string;
   tags: string;
 }
 
+const CATEGORIES = [
+  { id: "ALL", label: "Tous" },
+  { id: "Création & Dév Web", label: "Web" },
+  { id: "Marketing & Acquisition", label: "Acquisition" },
+  { id: "Design & Identité", label: "Design" },
+  { id: "Coaching & Accompagnement", label: "Coaching" },
+];
+
+const SHORT_CAT: Record<string, string> = {
+  "Création & Dév Web": "WEB",
+  "Marketing & Acquisition": "ACQUISITION",
+  "Design & Identité": "DESIGN",
+  "Coaching & Accompagnement": "COACHING",
+};
+
+const CARD_GRADIENTS = [
+  "from-[#1432FF] via-[#5E20F0] to-[#F200A6]",
+  "from-[#09090B] via-[#1432FF] to-[#8F12E6]",
+  "from-[#F200A6] via-[#8F12E6] to-[#1432FF]",
+  "from-[#09090B] via-[#3F127A] to-[#F200A6]",
+];
+
 const START_OPTIONS = [
   {
     num: "01",
-    title: "Site Web",
-    msg: "Vitrine · Site pro",
+    title: "SITE WEB",
+    msg: "Vitrine · Pro",
     preset: "Création de sites web professionnels",
   },
   {
     num: "02",
-    title: "Acquisition",
-    msg: "Landing · Système leads",
+    title: "ACQUISITION",
+    msg: "Landing · Ads",
     preset: "Système Complet d’Acquisition Client",
   },
   {
     num: "03",
-    title: "Solution Web",
-    msg: "App · Portail sur-mesure",
+    title: "SOLUTION WEB",
+    msg: "App · Portail",
     preset: "Développement de solutions web personnalisées",
   },
   {
     num: "04",
-    title: "Sur-mesure",
-    msg: "Votre projet avec DIM",
+    title: "SUR-MESURE",
+    msg: "Projet DIM",
     preset: "Nouveau Projet avec DIM",
   },
 ];
@@ -50,8 +74,14 @@ export default function RealisationsClient({
   initialPortfolio: PortfolioItem[];
   availableServices: { id: string; title: string }[];
 }) {
+  const [selected, setSelected] = useState("ALL");
   const [modalOpen, setModalOpen] = useState(false);
   const [projectTitle, setProjectTitle] = useState<string>("Nouveau Projet avec DIM");
+
+  const filtered = useMemo(() => {
+    if (selected === "ALL") return initialPortfolio;
+    return initialPortfolio.filter((item) => item.category === selected);
+  }, [initialPortfolio, selected]);
 
   const startProject = (title: string) => {
     setProjectTitle(title);
@@ -59,115 +89,162 @@ export default function RealisationsClient({
   };
 
   return (
-    <div className="bg-white text-[#1D1D1F] pt-28 sm:pt-36 pb-24 sm:pb-32">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+    <div className="bg-white text-[#09090B] pt-24 sm:pt-32 pb-16 sm:pb-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8">
         {/* Header */}
-        <MotionReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 sm:mb-16">
-          <div className="max-w-xl">
-            <p className="text-xs sm:text-sm font-semibold dim-gradient-text mb-2">
-              Portfolio
-            </p>
-            <h1 className="font-display font-semibold text-3xl sm:text-5xl tracking-[-0.035em] leading-[1.08] text-[#1D1D1F]">
-              Projets.
+        <MotionReveal className="pt-4 sm:pt-6 pb-6 sm:pb-10 border-b border-dim-line sm:border-b-2 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span className="inline-block px-3.5 py-1 rounded-full bg-dim-surface font-heading font-bold text-xs sm:text-sm uppercase tracking-wider dim-gradient-text mb-3">
+              Portfolio DIM
+            </span>
+            <h1 className="font-display font-extrabold text-3xl sm:text-7xl tracking-[-0.045em] leading-[0.94] uppercase">
+              PROJETS<span className="dim-gradient-text">.</span>
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-[#6E6E73]">
-              Nos réalisations arrivent bientôt. En attendant, lancez votre projet avec DIM.
-            </p>
           </div>
 
           <button
             onClick={() => startProject("Nouveau Projet avec DIM")}
-            className="self-start sm:self-auto px-7 py-3 sm:py-3.5 rounded-full bg-[#1D1D1F] hover:opacity-90 text-white text-sm sm:text-base font-medium transition-opacity"
+            className="group self-start sm:self-auto px-6 sm:px-8 py-3 sm:py-4 rounded-full bg-[#09090B] hover:dim-gradient-bg text-white font-heading font-bold text-sm sm:text-base inline-flex items-center gap-1.5 sm:gap-2 transition-all duration-300 hover:scale-[1.03]"
           >
-            Commencer un projet
+            <span>Commencer un projet</span>
+            <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </button>
         </MotionReveal>
 
-        {/* Real Projects (when added) or Clean Studio Banner */}
         {initialPortfolio.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 auto-rows-fr gap-6 sm:gap-8 mb-20">
-            {initialPortfolio.map((item, idx) => (
-              <MotionReveal key={item.id} delay={idx * 0.05} className="h-full">
-                <div className="studio-card h-full rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col">
-                  <div className="aspect-[16/10] bg-[#EBEBF0] overflow-hidden">
-                    <img
-                      src={item.coverImage}
-                      alt={item.title}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
-                    <div>
-                      <span className="text-xs font-semibold text-[#6E6E73]">
-                        {item.category}
-                      </span>
-                      <h2 className="mt-1.5 font-display font-semibold text-lg sm:text-xl text-[#1D1D1F]">
-                        {item.title}
-                      </h2>
-                    </div>
+          <>
+            <div className="py-5 sm:py-8 overflow-x-auto scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
+              <div className="inline-flex items-center gap-1 sm:gap-1.5 p-1 sm:p-1.5 rounded-xl sm:rounded-2xl bg-[#F4F4F6] border border-[#E4E4E7]">
+                {CATEGORIES.map((cat) => {
+                  const active = selected === cat.id;
+                  return (
                     <button
-                      onClick={() => startProject(`Projet similaire : ${item.title}`)}
-                      className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-[#1432FF]"
+                      key={cat.id}
+                      onClick={() => setSelected(cat.id)}
+                      className={`px-3.5 sm:px-6 py-2 sm:py-3 rounded-lg sm:rounded-xl font-heading font-bold text-xs sm:text-base tracking-tight whitespace-nowrap transition-all duration-200 ${
+                        active
+                          ? "bg-[#09090B] text-white shadow-sm"
+                          : "text-[#09090B]/80 hover:text-[#09090B] hover:bg-white"
+                      }`}
                     >
-                      <span>Projet similaire</span>
-                      <ChevronRight className="w-4 h-4" />
+                      {cat.label}
                     </button>
-                  </div>
-                </div>
-              </MotionReveal>
-            ))}
-          </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 auto-rows-fr gap-4 sm:gap-6 mb-12 sm:mb-16">
+              {filtered.map((item, idx) => {
+                let tags: string[] = [];
+                try {
+                  tags = JSON.parse(item.tags || "[]");
+                } catch {
+                  tags = [];
+                }
+
+                return (
+                  <MotionReveal key={item.id} delay={idx * 0.05} className="h-full">
+                    <div className="group h-full flex flex-col rounded-2xl sm:rounded-3xl overflow-hidden border border-dim-line sm:border-2 bg-white hover:border-[#09090B] transition-all duration-300">
+                      <div
+                        className={`h-40 sm:h-60 bg-gradient-to-br ${
+                          CARD_GRADIENTS[idx % CARD_GRADIENTS.length]
+                        } p-5 sm:p-7 flex flex-col justify-between text-white shrink-0`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md font-heading font-bold text-xs sm:text-sm uppercase tracking-wider">
+                            {SHORT_CAT[item.category] || item.category}
+                          </span>
+                          <button
+                            onClick={() => startProject(`Projet similaire : ${item.title}`)}
+                            className="px-3.5 sm:px-5 py-1.5 sm:py-2.5 rounded-full bg-white text-[#09090B] hover:bg-[#09090B] hover:text-white font-heading font-bold text-xs sm:text-sm inline-flex items-center gap-1 transition-colors"
+                          >
+                            <span>Similaire</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                          </button>
+                        </div>
+                        <div className="flex items-end justify-between gap-3">
+                          <div className="flex flex-wrap gap-1.5">
+                            {tags.slice(0, 3).map((tag) => (
+                              <span
+                                key={tag}
+                                className="px-2.5 py-1 rounded-full bg-black/30 font-heading font-bold text-[11px] sm:text-sm text-white"
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                          <span className="font-display font-extrabold text-4xl sm:text-6xl text-white/20 leading-none select-none">
+                            0{idx + 1}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="p-5 sm:p-7 flex-1 flex items-center bg-white group-hover:bg-[#09090B] group-hover:text-white transition-colors duration-300">
+                        <h2 className="font-display font-bold text-base sm:text-xl tracking-tight leading-snug">
+                          {item.title}
+                        </h2>
+                      </div>
+                    </div>
+                  </MotionReveal>
+                );
+              })}
+            </div>
+          </>
         ) : (
-          <MotionReveal className="mb-16 sm:mb-20">
-            <div className="rounded-2xl sm:rounded-3xl overflow-hidden bg-[#F5F5F7] border border-black/[0.04] grid grid-cols-1 md:grid-cols-12 items-center">
-              <div className="p-7 sm:p-10 md:col-span-6">
-                <span className="inline-block px-3 py-1 rounded-full bg-white text-xs font-medium text-[#6E6E73] mb-4">
-                  Portfolio en cours de mise à jour
+          <MotionReveal className="py-7 sm:py-12">
+            <div className="rounded-2xl sm:rounded-3xl border border-dashed sm:border-2 border-[#D4D4D8] bg-[#FAFAFB] p-5 sm:p-12 flex items-center justify-between gap-4">
+              <div>
+                <span className="inline-block px-3 py-1 rounded-full bg-white border border-dim-line font-heading font-bold text-[11px] sm:text-sm uppercase tracking-wider text-[#09090B] mb-2.5 sm:mb-4">
+                  En préparation
                 </span>
-                <h2 className="font-display font-semibold text-2xl sm:text-3xl tracking-[-0.025em] text-[#1D1D1F]">
-                  Nos réalisations arrivent.
+                <h2 className="font-display font-extrabold text-lg sm:text-4xl tracking-[-0.03em] uppercase leading-tight">
+                  NOS RÉALISATIONS ARRIVENT<span className="dim-gradient-text">.</span>
                 </h2>
-                <p className="mt-2.5 text-sm sm:text-base text-[#6E6E73]">
-                  Découvrez prochainement nos projets web et systèmes d’acquisition déployés.
-                </p>
               </div>
-              <div className="md:col-span-6 h-full">
-                <img
-                  src="/images/service-web.jpg"
-                  alt="Projets DIM"
-                  className="w-full h-full aspect-[16/10] object-cover"
-                />
-              </div>
+
+              <img
+                src="/brand/logo-dim.jpg"
+                alt="DIM"
+                className="w-11 h-11 sm:w-16 sm:h-16 aspect-square object-contain rounded-xl sm:rounded-2xl shadow-md shrink-0"
+              />
             </div>
           </MotionReveal>
         )}
 
-        {/* Start a Project With DIM */}
-        <section>
-          <MotionReveal className="mb-8">
-            <p className="text-xs sm:text-sm font-semibold dim-gradient-text mb-2">
-              Votre tour
-            </p>
-            <h2 className="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.03em] text-[#1D1D1F]">
-              Commencer un projet avec DIM.
+        {/* COMMENCER UN PROJET — 2x2 Grid on Mobile, 4-col on Desktop */}
+        <section className="pt-2 sm:pt-6">
+          <MotionReveal className="mb-5 sm:mb-8">
+            <span className="font-heading font-bold text-xs sm:text-sm uppercase tracking-wider dim-gradient-text block mb-1.5">
+              VOTRE TOUR
+            </span>
+            <h2 className="font-display font-extrabold text-2xl sm:text-5xl tracking-[-0.04em] uppercase">
+              COMMENCER UN PROJET<span className="dim-gradient-text">.</span>
             </h2>
           </MotionReveal>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-3.5 sm:gap-6 mb-10">
+          <div className="grid grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-3 sm:gap-5 mb-7 sm:mb-10">
             {START_OPTIONS.map((opt, idx) => (
               <MotionReveal key={opt.num} delay={idx * 0.04} className="h-full">
                 <button
                   onClick={() => startProject(opt.preset)}
-                  className="studio-card group w-full h-full min-h-[135px] sm:min-h-[165px] text-left rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col justify-between"
+                  className="dim-tile group w-full h-full min-h-[126px] sm:min-h-[190px] text-left rounded-2xl sm:rounded-3xl p-4 sm:p-7 flex flex-col justify-between overflow-hidden"
                 >
-                  <span className="text-xs font-semibold text-[#86868B]">
-                    {opt.num}
-                  </span>
-                  <div className="mt-4">
-                    <h3 className="font-display font-semibold text-base sm:text-lg text-[#1D1D1F] tracking-[-0.015em]">
+                  <div className="flex items-center justify-between w-full">
+                    <span className="font-heading font-bold text-xs sm:text-sm tracking-widest opacity-55">
+                      {opt.num}
+                    </span>
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-current/25 sm:border-2 flex items-center justify-center group-hover:dim-gradient-bg group-hover:border-transparent transition-all duration-300">
+                      <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                    </div>
+                  </div>
+
+                  <div className="mt-4 sm:mt-6 min-w-0">
+                    <h3 className="font-display font-extrabold text-sm sm:text-xl tracking-tight leading-snug">
                       {opt.title}
                     </h3>
-                    <p className="mt-1 text-xs sm:text-sm text-[#6E6E73]">{opt.msg}</p>
+                    <p className="mt-1 sm:mt-2 font-heading font-semibold text-[11px] sm:text-sm opacity-65">
+                      {opt.msg}
+                    </p>
                   </div>
                 </button>
               </MotionReveal>
@@ -175,37 +252,40 @@ export default function RealisationsClient({
           </div>
 
           <MotionReveal>
-            <div className="rounded-3xl bg-[#1D1D1F] text-white p-7 sm:p-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-              <div className="flex items-center gap-4">
+            <div className="rounded-2xl sm:rounded-[32px] bg-[#09090B] text-white p-6 sm:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8 relative overflow-hidden">
+              <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full dim-gradient-bg opacity-30 blur-3xl pointer-events-none" />
+
+              <div className="relative z-10 flex items-center gap-3.5 sm:gap-4">
                 <img
                   src="/brand/logo-dim.jpg"
                   alt="DIM"
-                  className="w-11 h-11 sm:w-12 sm:h-12 aspect-square object-contain rounded-xl shrink-0"
+                  className="w-10 h-10 sm:w-14 sm:h-14 aspect-square object-contain rounded-xl sm:rounded-2xl shrink-0"
                 />
                 <div>
-                  <h3 className="font-display font-semibold text-xl sm:text-2xl tracking-[-0.02em]">
-                    Parlons de votre projet.
+                  <span className="block font-heading font-bold text-[11px] sm:text-sm uppercase tracking-wider text-white/70">
+                    AVEC DIM
+                  </span>
+                  <h3 className="font-display font-extrabold text-xl sm:text-4xl tracking-tight uppercase">
+                    LANCEZ VOTRE PROJET<span className="dim-gradient-text">.</span>
                   </h3>
-                  <p className="text-xs sm:text-sm text-white/65 mt-0.5">
-                    Fiche PDF générée instantanément ou échange WhatsApp direct.
-                  </p>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <div className="relative z-10 grid grid-cols-2 sm:flex items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
                 <button
                   onClick={() => startProject("Nouveau Projet avec DIM")}
-                  className="px-6 py-3 rounded-full bg-white text-[#1D1D1F] text-sm font-medium hover:opacity-90 transition-opacity"
+                  className="group px-4 sm:px-8 py-3 sm:py-4 rounded-full bg-white text-[#09090B] hover:dim-gradient-bg hover:text-white font-heading font-bold text-xs sm:text-base inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-300"
                 >
-                  Démarrer
+                  <span>Démarrer</span>
+                  <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
                 </button>
                 <a
                   href={`https://wa.me/${SITE_SETTINGS.whatsappDigits}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-5 py-3 rounded-full bg-white/10 hover:bg-[#25D366] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                  className="px-4 sm:px-8 py-3 sm:py-4 rounded-full border border-white/25 sm:border-2 hover:bg-[#25D366] hover:border-[#25D366] text-white font-heading font-bold text-xs sm:text-base inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-300"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" />
                   <span>WhatsApp</span>
                 </a>
               </div>

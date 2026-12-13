@@ -1,13 +1,13 @@
 import React from "react";
 import ServicesClient from "./ServicesClient";
-import { CORE_SERVICES } from "@/data/dim-data";
+import { SERVICES } from "@/data/dim-data";
 
 export const metadata = {
-  title: "Services | DIM",
+  title: "Nos Services & Solutions Digitales | DIM",
   description:
-    "Sites web professionnels, landing pages de conversion, systèmes d’acquisition et solutions web sur-mesure.",
+    "Découvrez le catalogue des prestations de Digital Influence Marketing : Landing Page de Conversion, Acquisition Client, Sites Web, Coaching IA.",
 };
 
 export default function ServicesPage() {
-  return <ServicesClient initialServices={CORE_SERVICES} />;
+  return <ServicesClient initialServices={SERVICES} />;
 }
