@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState, useMemo, useRef } from "react";
-import { ArrowUpRight, Cpu, Target, Compass, Sparkles, RotateCcw } from "lucide-react";
+import { ArrowUpRight, RotateCcw } from "lucide-react";
 import { RequestModal } from "@/components/RequestModal";
 import { MotionReveal } from "@/components/MotionReveal";
+import { OfferIllustration, type IllustrationKind } from "@/components/OfferIllustration";
 
 interface CoachingClientProps {
   coachingServices: any[];
@@ -17,18 +18,18 @@ const TRACKS: {
   num: string;
   title: string;
   msg: string;
-  icon: any;
+  illustration: IllustrationKind;
 }[] = [
-  { id: "ads", num: "01", title: "FACEBOOK ADS", msg: "Campagnes · ROAS", icon: Target },
+  { id: "ads", num: "01", title: "FACEBOOK ADS", msg: "Campagnes · ROAS", illustration: "ads" },
   {
     id: "ia",
     num: "02",
     title: "INTELLIGENCE ARTIFICIELLE",
     msg: "Prompts · Vitesse",
-    icon: Cpu,
+    illustration: "ia",
   },
-  { id: "outils", num: "03", title: "OUTILS", msg: "Web · CRM", icon: Compass },
-  { id: "contenu", num: "04", title: "CONTENU", msg: "Réseaux · Vidéo", icon: Sparkles },
+  { id: "outils", num: "03", title: "OUTILS", msg: "Web · CRM", illustration: "outils" },
+  { id: "contenu", num: "04", title: "CONTENU", msg: "Réseaux · Vidéo", illustration: "contenu" },
 ];
 
 const TRACK_LABELS: Record<string, string> = {
@@ -97,31 +98,33 @@ export default function CoachingClient({
           </button>
         </MotionReveal>
 
-        {/* 4 Equal Rectangles — 1 Clic Filtre */}
+        {/* 4 Equal Rectangles with Representative Illustrations — 1 Clic Filtre */}
         <div className="grid grid-cols-2 auto-rows-fr gap-3.5 sm:gap-6 py-10 sm:py-16">
           {TRACKS.map((track, idx) => {
-            const Icon = track.icon;
             const isActive = selectedTrack === track.id;
 
             return (
               <MotionReveal key={track.id} delay={idx * 0.05} className="h-full">
                 <button
                   onClick={() => handleTrackClick(track.id)}
-                  className={`group w-full h-full min-h-[135px] sm:min-h-[195px] text-left rounded-2xl sm:rounded-3xl p-4 sm:p-8 flex flex-col justify-between overflow-hidden transition-all duration-300 border ${
+                  className={`group w-full h-full min-h-[155px] sm:min-h-[215px] text-left rounded-2xl sm:rounded-3xl p-4 sm:p-8 flex flex-col justify-between overflow-hidden transition-all duration-300 border ${
                     isActive
                       ? "bg-[#09090B] text-white border-[#09090B] shadow-xl -translate-y-0.5"
                       : "dim-tile border-[#E4E4E7]"
                   }`}
                 >
-                  <div className="flex items-center justify-between w-full gap-2">
+                  <div className="flex items-start justify-between w-full gap-2">
                     <div
-                      className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 ${
+                      className={`w-12 h-12 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center shrink-0 transition-colors ${
                         isActive
-                          ? "dim-gradient-bg text-white"
-                          : "bg-dim-surface group-hover:bg-white/15"
+                          ? "bg-white/10 text-white"
+                          : "bg-dim-surface group-hover:bg-white/10"
                       }`}
                     >
-                      <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                      <OfferIllustration
+                        kind={track.illustration}
+                        className="w-10 h-10 sm:w-14 sm:h-14"
+                      />
                     </div>
                     <div
                       className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center shrink-0 transition-all duration-300 ${

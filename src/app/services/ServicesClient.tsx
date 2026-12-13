@@ -4,6 +4,10 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { MotionReveal } from "@/components/MotionReveal";
+import {
+  OfferIllustration,
+  getServiceIllustration,
+} from "@/components/OfferIllustration";
 
 interface Service {
   id: string;
@@ -79,16 +83,22 @@ export default function ServicesClient({
                 href={`/services/${service.slug}`}
                 className="dim-tile group h-full min-h-[155px] sm:min-h-[195px] rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between overflow-hidden"
               >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="font-heading font-bold text-xs uppercase tracking-[0.18em] opacity-55">
-                    0{idx + 1} · {service.category}
-                  </span>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-dim-surface group-hover:bg-white/10 flex items-center justify-center shrink-0 transition-colors">
+                    <OfferIllustration
+                      kind={getServiceIllustration(service.slug)}
+                      className="w-10 h-10 sm:w-12 sm:h-12"
+                    />
+                  </div>
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-current/25 flex items-center justify-center shrink-0 group-hover:dim-gradient-bg group-hover:border-transparent transition-all duration-300">
                     <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                 </div>
 
                 <div className="mt-6 min-w-0">
+                  <span className="font-heading font-bold text-[11px] uppercase tracking-[0.18em] opacity-50 block mb-1">
+                    0{idx + 1} · {service.category}
+                  </span>
                   <h2 className="font-display font-bold text-lg sm:text-xl leading-snug tracking-[-0.02em] break-words">
                     {service.title}
                   </h2>

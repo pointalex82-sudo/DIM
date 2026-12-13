@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { RequestModal } from "@/components/RequestModal";
 import { MotionReveal } from "@/components/MotionReveal";
+import { OfferIllustration, type IllustrationKind } from "@/components/OfferIllustration";
 
 interface HomeClientProps {
   services: any[];
@@ -14,24 +15,33 @@ interface HomeClientProps {
   availableServices: { id: string; title: string }[];
 }
 
-const PILLARS = [
+const PILLARS: {
+  num: string;
+  title: string;
+  msg: string;
+  href: string;
+  illustration: IllustrationKind;
+}[] = [
   {
     num: "01",
     title: "CRÉER",
     msg: "Sites & Solutions Web",
     href: "/services",
+    illustration: "webpro",
   },
   {
     num: "02",
     title: "VENDRE",
     msg: "Acquisition Client",
     href: "/services",
+    illustration: "funnel",
   },
   {
     num: "03",
     title: "MAÎTRISER",
     msg: "Coaching & IA",
     href: "/coaching",
+    illustration: "ia",
   },
 ];
 
@@ -133,10 +143,13 @@ export default function HomeClient({
                 href={pillar.href}
                 className="dim-tile group h-full rounded-2xl sm:rounded-3xl p-6 sm:p-8 min-h-[120px] sm:min-h-[200px] flex flex-col justify-between overflow-hidden"
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-heading font-bold text-xs sm:text-sm tracking-widest opacity-50">
-                    {pillar.num}
-                  </span>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-dim-surface group-hover:bg-white/10 flex items-center justify-center shrink-0 transition-colors">
+                    <OfferIllustration
+                      kind={pillar.illustration}
+                      className="w-10 h-10 sm:w-12 sm:h-12"
+                    />
+                  </div>
                   <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-current/25 flex items-center justify-center transition-transform duration-300 group-hover:rotate-45 shrink-0">
                     <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>

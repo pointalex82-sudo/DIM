@@ -5,6 +5,7 @@ import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { RequestModal } from "@/components/RequestModal";
 import { MotionReveal } from "@/components/MotionReveal";
 import { SITE_SETTINGS } from "@/data/dim-data";
+import { OfferIllustration, type IllustrationKind } from "@/components/OfferIllustration";
 
 interface PortfolioItem {
   id: string;
@@ -16,30 +17,40 @@ interface PortfolioItem {
   tags: string;
 }
 
-const START_OPTIONS = [
+const START_OPTIONS: {
+  num: string;
+  title: string;
+  msg: string;
+  preset: string;
+  illustration: IllustrationKind;
+}[] = [
   {
     num: "01",
     title: "SITE WEB",
     msg: "Vitrine · Pro",
     preset: "Création de sites web professionnels",
+    illustration: "webpro",
   },
   {
     num: "02",
     title: "ACQUISITION",
     msg: "Landing · Leads",
     preset: "Système Complet d’Acquisition Client",
+    illustration: "funnel",
   },
   {
     num: "03",
     title: "SOLUTION",
     msg: "App · Sur-mesure",
     preset: "Développement de solutions web personnalisées",
+    illustration: "custom",
   },
   {
     num: "04",
     title: "SUR-MESURE",
     msg: "Projet DIM",
     preset: "Nouveau Projet avec DIM",
+    illustration: "spark",
   },
 ];
 
@@ -120,10 +131,13 @@ export default function RealisationsClient({
                   onClick={() => startProject(opt.preset)}
                   className="dim-tile group w-full h-full min-h-[128px] sm:min-h-[175px] text-left rounded-2xl sm:rounded-3xl p-4 sm:p-7 flex flex-col justify-between overflow-hidden"
                 >
-                  <div className="flex items-center justify-between w-full">
-                    <span className="font-heading font-bold text-xs tracking-widest opacity-50">
-                      {opt.num}
-                    </span>
+                  <div className="flex items-start justify-between w-full gap-2">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-dim-surface group-hover:bg-white/10 flex items-center justify-center shrink-0 transition-colors">
+                      <OfferIllustration
+                        kind={opt.illustration}
+                        className="w-8 h-8 sm:w-10 sm:h-10"
+                      />
+                    </div>
                     <div className="w-8 h-8 rounded-full border border-current/25 flex items-center justify-center group-hover:dim-gradient-bg group-hover:border-transparent transition-all duration-300">
                       <ArrowUpRight className="w-4 h-4" />
                     </div>
