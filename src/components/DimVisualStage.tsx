@@ -229,8 +229,8 @@ export function DimVisualStage({
         </div>
       </div>
 
-      {/* Bottom creative dock: 1 monumental word + floating interactive glass thumbnails */}
-      <div className="absolute bottom-5 sm:bottom-7 left-4 sm:left-7 right-4 sm:right-7 z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      {/* Bottom creative dock: 1 monumental word (pure continuous slideshow, no preview thumbnails) */}
+      <div className="absolute bottom-5 sm:bottom-7 left-4 sm:left-7 right-4 sm:right-7 z-10 flex items-end justify-between gap-4">
         <div className="flex items-end gap-4">
           <AnimatePresence mode="wait">
             <motion.div
@@ -269,44 +269,6 @@ export function DimVisualStage({
               <ArrowUpRight className="w-5 h-5" />
             </button>
           )}
-        </div>
-
-        {/* Floating glass visual filmstrip selector */}
-        <div
-          onClick={(e) => e.stopPropagation()}
-          className={`flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl backdrop-blur-xl border overflow-x-auto scrollbar-none max-w-full transition-colors duration-500 ${
-            isDark
-              ? "bg-white/15 border-white/25"
-              : "bg-white/85 border-[#E4E4E7] shadow-md"
-          }`}
-        >
-          {slides.map((s, i) => {
-            const active = i === index;
-            return (
-              <button
-                key={s.id}
-                type="button"
-                aria-label={s.alt}
-                onClick={() => {
-                  setIndex(i);
-                  setPulseCount((c) => c + 1);
-                }}
-                className={`relative rounded-xl overflow-hidden shrink-0 transition-all duration-300 ${
-                  active
-                    ? isDark
-                      ? "w-14 h-9 sm:w-16 sm:h-10 ring-2 ring-white scale-105 shadow-lg"
-                      : "w-14 h-9 sm:w-16 sm:h-10 ring-2 ring-[#09090B] scale-105 shadow-md"
-                    : "w-9 h-9 sm:w-11 sm:h-10 opacity-65 hover:opacity-100"
-                }`}
-              >
-                <img
-                  src={s.src}
-                  alt={s.alt}
-                  className="w-full h-full object-cover"
-                />
-              </button>
-            );
-          })}
         </div>
       </div>
 

@@ -4,7 +4,6 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { MotionReveal } from "@/components/MotionReveal";
-import { DimVisualStage } from "@/components/DimVisualStage";
 import {
   OfferIllustration,
   getServiceIllustration,
@@ -37,19 +36,12 @@ export default function ServicesClient({
     return initialServices.filter((s) => s.category === selected);
   }, [initialServices, selected]);
 
-  const activeSlideId =
-    selected === "Web"
-      ? "t2-web"
-      : selected === "Acquisition"
-      ? "t2-growth"
-      : "t2-hero";
-
   return (
     <div className="bg-transparent text-[#09090B] pt-24 sm:pt-32 pb-20 sm:pb-32">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        {/* Header + Expansive Full-Width Theme 4 & 2 Banner Stage */}
-        <MotionReveal className="pb-10 sm:pb-14 border-b border-dim-line">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
+        {/* Clean Direct Header — No Photo Stage on Services */}
+        <MotionReveal className="pb-8 sm:pb-10 border-b border-dim-line">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
               <div className="flex items-center gap-4 mb-4">
                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 backdrop-blur-md border border-dim-line font-heading font-bold text-[11px] uppercase tracking-[0.16em]">
@@ -90,12 +82,6 @@ export default function ServicesClient({
               })}
             </div>
           </div>
-
-          <DimVisualStage
-            activeSlideId={activeSlideId}
-            variant="banner"
-            reactToGlobalClicks={false}
-          />
         </MotionReveal>
 
         {/* 6 Equal Boxes — Balanced Inner Alignment */}
