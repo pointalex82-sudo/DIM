@@ -2,7 +2,6 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { MotionReveal } from "@/components/MotionReveal";
-import { DimVisualStage } from "@/components/DimVisualStage";
 
 export const metadata = {
   title: "DIM — À Propos",
@@ -20,23 +19,19 @@ export default function AboutPage() {
   return (
     <div className="bg-transparent text-[#09090B] pt-24 sm:pt-32 pb-20 sm:pb-32">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        {/* Hero + Expansive Full-Width Theme 4 & 2 Stage */}
-        <MotionReveal className="pb-12 sm:pb-16 border-b border-dim-line">
-          <div className="mb-8 sm:mb-10">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 backdrop-blur-md border border-dim-line font-heading font-bold text-[11px] uppercase tracking-[0.16em] mb-5">
-              <span className="w-1.5 h-1.5 rounded-full dim-gradient-bg" />
-              À PROPOS
+        {/* Clean Direct Header — No Photo Stage on DIM / À Propos */}
+        <MotionReveal className="pb-10 sm:pb-12 border-b border-dim-line">
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 backdrop-blur-md border border-dim-line font-heading font-bold text-[11px] uppercase tracking-[0.16em] mb-5">
+            <span className="w-1.5 h-1.5 rounded-full dim-gradient-bg" />
+            À PROPOS
+          </span>
+
+          <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl tracking-[-0.035em] leading-[1.0] uppercase">
+            VISER. PILOTER.{" "}
+            <span className="block sm:inline">
+              GRANDIR<span className="dim-gradient-text">.</span>
             </span>
-
-            <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl tracking-[-0.035em] leading-[1.0] uppercase">
-              VISER. PILOTER.{" "}
-              <span className="block sm:inline">
-                GRANDIR<span className="dim-gradient-text">.</span>
-              </span>
-            </h1>
-          </div>
-
-          <DimVisualStage initialIndex={3} variant="banner" />
+          </h1>
         </MotionReveal>
 
         {/* Mission & Vision — Equal Boxes */}
