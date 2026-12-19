@@ -28,14 +28,14 @@ const START_OPTIONS: {
     num: "01",
     title: "SITE WEB",
     msg: "Vitrine · Pro",
-    preset: "Création de sites web professionnels",
+    preset: "Sites Web & Vitrines Professionnels",
     illustration: "webpro",
   },
   {
     num: "02",
     title: "ACQUISITION",
     msg: "Landing · Leads",
-    preset: "Système Complet d’Acquisition Client",
+    preset: "Système d’Acquisition Client",
     illustration: "funnel",
   },
   {
@@ -158,7 +158,7 @@ export default function RealisationsClient({
           <MotionReveal>
             <div className="rounded-3xl bg-[#09090B] text-white p-7 sm:p-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6 relative overflow-hidden">
               <img
-                src="/images/cta-dim-dark.jpg"
+                src="/images/cta-dim-dark.webp"
                 alt=""
                 aria-hidden="true"
                 className="absolute inset-0 w-full h-full object-cover opacity-45 animate-dim-drift pointer-events-none"

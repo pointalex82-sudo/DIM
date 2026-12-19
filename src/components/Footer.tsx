@@ -25,7 +25,7 @@ export function Footer() {
               Projets
             </Link>
             <Link href="/a-propos" className="hover:dim-gradient-text transition-colors">
-              DIM
+              À propos
             </Link>
             <Link href="/contact" className="hover:dim-gradient-text transition-colors">
               Contact
@@ -63,8 +63,18 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 text-xs sm:text-base font-heading font-bold text-[#09090B]">
-          <span>© DIM</span>
+        <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 text-xs sm:text-sm font-heading font-bold text-[#09090B]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <span>© DIM</span>
+            <span className="opacity-30">·</span>
+            <Link href="/mentions-legales" className="text-[#71717A] hover:text-[#09090B] transition-colors">
+              Mentions légales
+            </Link>
+            <span className="opacity-30">·</span>
+            <Link href="/confidentialite" className="text-[#71717A] hover:text-[#09090B] transition-colors">
+              Confidentialité
+            </Link>
+          </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:gap-5">
             <a href="tel:+22879652929" className="hover:dim-gradient-text transition-colors">
               +228 79652929

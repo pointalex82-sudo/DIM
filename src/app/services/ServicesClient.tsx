@@ -2,8 +2,9 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { MotionReveal } from "@/components/MotionReveal";
+import { SITE_SETTINGS } from "@/data/dim-data";
 import {
   OfferIllustration,
   getServiceIllustration,
@@ -84,8 +85,8 @@ export default function ServicesClient({
           </div>
         </MotionReveal>
 
-        {/* 6 Equal Boxes — Balanced Inner Alignment */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-5 sm:gap-6 pt-10 sm:pt-12">
+        {/* 4 Equal Boxes — Balanced 2x2 Symmetry */}
+        <div className="grid grid-cols-1 md:grid-cols-2 auto-rows-fr gap-5 sm:gap-6 pt-10 sm:pt-12">
           {filtered.map((service, idx) => (
             <MotionReveal key={service.id} delay={idx * 0.04} className="h-full">
               <Link
@@ -108,7 +109,7 @@ export default function ServicesClient({
                   <span className="font-heading font-bold text-[11px] uppercase tracking-[0.16em] opacity-50 block mb-1.5">
                     {service.category}
                   </span>
-                  <h2 className="font-display font-extrabold text-[17px] sm:text-lg leading-snug tracking-[-0.015em] break-words">
+                  <h2 className="font-display font-extrabold text-[17px] sm:text-xl leading-snug tracking-[-0.015em] break-words">
                     {service.title}
                   </h2>
                   <p className="mt-2 font-heading font-medium text-xs sm:text-sm opacity-65">
@@ -119,6 +120,33 @@ export default function ServicesClient({
             </MotionReveal>
           ))}
         </div>
+
+        {/* Help Choosing Block -> Direct WhatsApp */}
+        <MotionReveal className="mt-12 sm:mt-16">
+          <div className="rounded-3xl border border-dim-line bg-white/90 backdrop-blur-md p-6 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div>
+              <h2 className="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.02em] text-[#09090B]">
+                Vous ne savez pas quoi choisir ?
+              </h2>
+              <p className="mt-1 font-heading font-medium text-xs sm:text-sm text-ink-muted">
+                Expliquez votre objectif en 1 message, on vous oriente.
+              </p>
+            </div>
+
+            <a
+              href={`https://wa.me/${SITE_SETTINGS.whatsappDigits}?text=${encodeURIComponent(
+                "Bonjour DIM ! J'aimerais être orienté sur le meilleur service pour mon projet."
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group px-6 sm:px-7 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5b] text-white font-heading font-bold text-sm inline-flex items-center justify-center gap-2 shadow-md transition-all duration-300 shrink-0"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Discuter sur WhatsApp</span>
+              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </div>
+        </MotionReveal>
       </div>
     </div>
   );

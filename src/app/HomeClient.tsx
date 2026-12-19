@@ -271,7 +271,7 @@ export default function HomeClient({
           <div className="rounded-3xl bg-[#09090B] text-white p-7 sm:p-14 flex flex-col sm:flex-row sm:items-center justify-between gap-7 relative overflow-hidden">
             {/* Theme 4 continuous floating crystal light background */}
             <img
-              src="/images/cta-dim-dark.jpg"
+              src="/images/cta-dim-dark.webp"
               alt=""
               aria-hidden="true"
               className="absolute inset-0 w-full h-full object-cover opacity-45 animate-dim-drift pointer-events-none"

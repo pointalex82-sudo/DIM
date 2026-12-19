@@ -33,13 +33,11 @@ export const SITE_SETTINGS = {
   whatsapp: "+22896065418",
   whatsappDigits: "22896065418",
   email: "dimagncy82@gmail.com",
-  instagram:
-    "https://www.instagram.com/digital_influence_marketing?avpt=MWo2eHhkM3lwaDhuZw%3D%3D&utm_source=qr",
-  linkedin:
-    "https://www.linkedin.com/search/results/all/?keywords=Digital+Influence+Marketing&origin=ENTITY_SEARCH_HOME_HISTORY&heroEntityKey=urn%3Ali%3Aorganization%3A104371777&position=0&lipi=urn%3Ali%3Apage%3Ad_flagship3_company_about%3BSmglHhLLSeCBJihVNrBC2w%3D%3D",
+  instagram: "https://www.instagram.com/digital_influence_marketing/",
+  linkedin: "https://www.linkedin.com/company/104371777/",
 };
 
-// ── LES 6 SERVICES CLÉS (ZERO SURCHARGE, ON SE RETROUVE EN 2 SECONDES) ──
+// ── LES 4 SERVICES CLÉS (CLAIRS, FUSIONNÉS, ZÉRO CONFUSION) ──
 export const CORE_SERVICES: ServiceItem[] = [
   {
     id: "srv-1",
@@ -64,82 +62,42 @@ export const CORE_SERVICES: ServiceItem[] = [
   {
     id: "srv-2",
     slug: "systeme-complet-acquisition-client",
-    title: "Système Complet d’Acquisition Client",
+    title: "Système d’Acquisition Client",
     category: "Acquisition",
-    shortDesc: "Trafic · Tunnel · Ventes",
-    fullDesc: "De la publicité jusqu’à la signature client.",
+    shortDesc: "Ads · Tunnel · Leads qualifiés",
+    fullDesc: "Attirer, qualifier et convertir vos prospects de la publicité jusqu’à la vente.",
     benefits: [
-      "Flux continu de clients",
-      "Suivi prospect automatisé",
-      "Rentabilité mesurable",
+      "Flux continu de prospects qualifiés",
+      "Coût par lead maîtrisé & mesurable",
+      "Processus de vente reproductible",
     ],
     features: [
-      "Publicité ciblée Meta / Google",
-      "Landing page & tunnel",
-      "Capture WhatsApp / Mail",
+      "Publicité ciblée Meta / Google & créatives",
+      "Landing page & tunnel de conversion",
+      "Capture WhatsApp / Mail automatisée",
     ],
     icon: "TrendingUp",
     order: 2,
   },
   {
-    id: "srv-3",
-    slug: "systeme-acquisition",
-    title: "Système d’Acquisition",
-    category: "Acquisition",
-    shortDesc: "Leads qualifiés en continu",
-    fullDesc: "Attirer et qualifier vos prospects chaque jour.",
-    benefits: [
-      "Prospects qualifiés",
-      "Coût par lead maîtrisé",
-      "Processus reproductible",
-    ],
-    features: [
-      "Ciblage précis",
-      "Créatives & accroches",
-      "Optimisation continue",
-    ],
-    icon: "Filter",
-    order: 3,
-  },
-  {
     id: "srv-4",
     slug: "creation-sites-web-professionnels",
-    title: "Création de sites web professionnels",
+    title: "Sites Web & Vitrines Professionnels",
     category: "Web",
-    shortDesc: "Image · Performance",
-    fullDesc: "Un site pensé pour convaincre et vendre.",
+    shortDesc: "Vitrine · Image · Performance",
+    fullDesc: "Un site vitrine ou professionnel pensé pour asseoir votre crédibilité et générer des contacts.",
     benefits: [
-      "Image premium immédiate",
-      "Fluide mobile & PC",
-      "Optimisé SEO Google",
+      "Image premium & autorité immédiate",
+      "Fluide sur mobile & ordinateur",
+      "Optimisé SEO Google & contact en 1 clic",
     ],
     features: [
-      "Design sur-mesure",
+      "Design sur-mesure & responsive",
       "Architecture rapide & sécurisée",
-      "WhatsApp & fiche PDF intégrés",
+      "WhatsApp & fiche projet PDF intégrés",
     ],
     icon: "Globe",
-    order: 4,
-  },
-  {
-    id: "srv-5",
-    slug: "creation-sites-vitrines",
-    title: "Création de sites vitrines",
-    category: "Web",
-    shortDesc: "Présence · Crédibilité",
-    fullDesc: "Présenter votre activité et générer des contacts.",
-    benefits: [
-      "Autorité renforcée",
-      "Accessible 24h/24 sur mobile",
-      "Contact en 1 clic",
-    ],
-    features: [
-      "Pages essentielles sur-mesure",
-      "Design épuré & responsive",
-      "Contact direct & WhatsApp",
-    ],
-    icon: "Globe",
-    order: 5,
+    order: 3,
   },
   {
     id: "srv-6",
@@ -159,7 +117,7 @@ export const CORE_SERVICES: ServiceItem[] = [
       "API sécurisées",
     ],
     icon: "Code",
-    order: 6,
+    order: 4,
   },
 ];
 

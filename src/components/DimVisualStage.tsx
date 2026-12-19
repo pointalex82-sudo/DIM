@@ -20,7 +20,7 @@ export interface VisualSlide {
 export const DIM_THEME_SLIDES: VisualSlide[] = [
   {
     id: "t2-hero",
-    src: "/images/hero-dim-3d.jpg",
+    src: "/images/hero-dim-3d.webp",
     alt: "DIM — Architecture 3D Verre & Lumière",
     keyword: "CRÉER.",
     tag: "DESIGN · 3D",
@@ -28,7 +28,7 @@ export const DIM_THEME_SLIDES: VisualSlide[] = [
   },
   {
     id: "t2-web",
-    src: "/images/services-web-3d.jpg",
+    src: "/images/services-web-3d.webp",
     alt: "DIM — Solutions Web & Interfaces en Verre",
     keyword: "WEB.",
     tag: "SOLUTIONS",
@@ -36,7 +36,7 @@ export const DIM_THEME_SLIDES: VisualSlide[] = [
   },
   {
     id: "t2-growth",
-    src: "/images/services-growth-3d.jpg",
+    src: "/images/services-growth-3d.webp",
     alt: "DIM — Acquisition & Croissance Prismatique",
     keyword: "ACQUÉRIR.",
     tag: "ADS · VENTE",
@@ -44,7 +44,7 @@ export const DIM_THEME_SLIDES: VisualSlide[] = [
   },
   {
     id: "t2-vision",
-    src: "/images/about-vision-3d.jpg",
+    src: "/images/about-vision-3d.webp",
     alt: "DIM — Optique de Précision & Vision",
     keyword: "VISION.",
     tag: "STRATÉGIE",
@@ -52,7 +52,7 @@ export const DIM_THEME_SLIDES: VisualSlide[] = [
   },
   {
     id: "t2-cluster",
-    src: "/images/hero-glass-cluster.jpg",
+    src: "/images/hero-glass-cluster.webp",
     alt: "DIM — Prisme & Clarté Digitale",
     keyword: "DOMINER.",
     tag: "PRÉCISION",
@@ -60,7 +60,7 @@ export const DIM_THEME_SLIDES: VisualSlide[] = [
   },
   {
     id: "t4-crystal",
-    src: "/images/cta-dim-dark.jpg",
+    src: "/images/cta-dim-dark.webp",
     alt: "DIM — Futurisme IA & Énergie Digitale",
     keyword: "ÉNERGIE.",
     tag: "IA · IMPACT",
