@@ -4,7 +4,6 @@ import React, { useState, useMemo, useRef } from "react";
 import { ArrowUpRight, RotateCcw } from "lucide-react";
 import { RequestModal } from "@/components/RequestModal";
 import { MotionReveal } from "@/components/MotionReveal";
-import { DimVisualStage } from "@/components/DimVisualStage";
 import { OfferIllustration, type IllustrationKind } from "@/components/OfferIllustration";
 
 interface CoachingClientProps {
@@ -84,9 +83,9 @@ export default function CoachingClient({
   return (
     <div className="bg-transparent text-[#09090B] pt-24 sm:pt-32 pb-20 sm:pb-32">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        {/* Header + Expansive Full-Width Theme 4 Visual Stage */}
-        <MotionReveal className="pb-10 sm:pb-14 border-b border-dim-line">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8 sm:mb-10">
+        {/* Clean Direct Header — No Photo Stage on Coaching */}
+        <MotionReveal className="pb-8 sm:pb-10 border-b border-dim-line">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div>
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 backdrop-blur-md border border-dim-line font-heading font-bold text-[11px] uppercase tracking-[0.16em] mb-4">
                 <span className="w-1.5 h-1.5 rounded-full dim-gradient-bg" />
@@ -106,12 +105,6 @@ export default function CoachingClient({
               <ArrowUpRight className="w-4 h-4" />
             </button>
           </div>
-
-          <DimVisualStage
-            initialIndex={4}
-            variant="banner"
-            onActionClick={() => openModal()}
-          />
         </MotionReveal>
 
         {/* 4 Strictly Equal Track Boxes — Perfectly Fitted Inside Each Case */}
