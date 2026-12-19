@@ -39,10 +39,10 @@ export default function ServicesClient({
 
   const activeSlideId =
     selected === "Web"
-      ? "t4-panels"
+      ? "t2-web"
       : selected === "Acquisition"
-      ? "t4-laser"
-      : "t4-prism";
+      ? "t2-growth"
+      : "t2-hero";
 
   return (
     <div className="bg-transparent text-[#09090B] pt-24 sm:pt-32 pb-20 sm:pb-32">
@@ -120,7 +120,7 @@ export default function ServicesClient({
 
                 <div className="min-w-0 w-full">
                   <span className="font-heading font-bold text-[11px] uppercase tracking-[0.16em] opacity-50 block mb-1.5">
-                    0{idx + 1} · {service.category}
+                    {service.category}
                   </span>
                   <h2 className="font-display font-extrabold text-[17px] sm:text-lg leading-snug tracking-[-0.015em] break-words">
                     {service.title}

@@ -7,12 +7,22 @@ import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { RequestModal } from "@/components/RequestModal";
 import { MotionReveal } from "@/components/MotionReveal";
 import { DimVisualStage } from "@/components/DimVisualStage";
-import { DimThemeRibbon } from "@/components/DimThemeRibbon";
 import {
   OfferIllustration,
   getServiceIllustration,
   type IllustrationKind,
 } from "@/components/OfferIllustration";
+
+const MARQUEE_WORDS = [
+  "WEB",
+  "FACEBOOK ADS",
+  "E-COMMERCE",
+  "TUNNELS",
+  "BRANDING",
+  "COACHING IA",
+  "ACQUISITION",
+  "DESIGN",
+];
 
 interface HomeClientProps {
   services: any[];
@@ -174,9 +184,6 @@ export default function HomeClient({
                 </div>
 
                 <div className="min-w-0 w-full">
-                  <span className="font-heading font-bold text-[11px] uppercase tracking-[0.18em] opacity-45 block mb-1">
-                    {pillar.num}
-                  </span>
                   <h2 className="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.02em] leading-tight">
                     {pillar.title}
                   </h2>
@@ -191,9 +198,20 @@ export default function HomeClient({
       </section>
 
       {/* ══════════════════════════════════════════════════
-          2B. RUBAN CRÉATIF THÈME 4 EN CIRCULATION CONTINUE
+          2B. KINETIC MARQUEE — Bande Noire Passante Originale DIM
       ══════════════════════════════════════════════════ */}
-      <DimThemeRibbon />
+      <div className="border-y border-[#09090B] bg-[#09090B] text-white py-5 overflow-hidden select-none">
+        <div className="dim-marquee-track flex items-center w-max">
+          {[...MARQUEE_WORDS, ...MARQUEE_WORDS].map((word, idx) => (
+            <div key={idx} className="flex items-center gap-10 pr-10 shrink-0">
+              <span className="font-display font-extrabold text-xl sm:text-2xl tracking-tight uppercase">
+                {word}
+              </span>
+              <span className="w-2.5 h-2.5 rounded-full dim-gradient-bg shrink-0" />
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* ══════════════════════════════════════════════════
           3. LES 6 SERVICES — 1 Ligne = 1 Illustration · 1 Message · 1 Clic

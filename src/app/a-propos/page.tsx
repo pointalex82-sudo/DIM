@@ -75,10 +75,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-3.5 sm:gap-5">
             {VALUES.map((v, idx) => (
               <MotionReveal key={v.num} delay={idx * 0.05} className="h-full">
-                <div className="dim-tile h-full rounded-2xl sm:rounded-3xl p-5 sm:p-6 min-h-[115px] sm:min-h-[145px] flex flex-col justify-between gap-4 overflow-hidden">
-                  <span className="font-heading font-bold text-xs tracking-widest opacity-50">
-                    {v.num}
-                  </span>
+                <div className="dim-tile h-full rounded-2xl sm:rounded-3xl p-5 sm:p-6 min-h-[100px] sm:min-h-[125px] flex items-center justify-center text-center overflow-hidden">
                   <h3 className="font-display font-extrabold text-sm sm:text-lg tracking-tight">
                     {v.title}
                   </h3>

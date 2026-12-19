@@ -143,9 +143,6 @@ export default function RealisationsClient({
                   </div>
 
                   <div className="min-w-0 w-full">
-                    <span className="font-heading font-bold text-[10px] sm:text-[11px] uppercase tracking-[0.16em] opacity-45 block mb-1">
-                      {opt.num}
-                    </span>
                     <h3 className="font-display font-extrabold text-sm sm:text-lg tracking-tight leading-snug break-words">
                       {opt.title}
                     </h3>

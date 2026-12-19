@@ -21,17 +21,17 @@ const TRACKS: {
   msg: string;
   illustration: IllustrationKind;
 }[] = [
-  { id: "ads", num: "01", title: "FACEBOOK ADS", msg: "Campagnes · ROAS", illustration: "ads" },
-  {
-    id: "ia",
-    num: "02",
-    title: "INTELLIGENCE ARTIFICIELLE",
-    msg: "Prompts · Vitesse",
-    illustration: "ia",
-  },
-  { id: "outils", num: "03", title: "OUTILS", msg: "Web · CRM", illustration: "outils" },
-  { id: "contenu", num: "04", title: "CONTENU", msg: "Réseaux · Vidéo", illustration: "contenu" },
-];
+    { id: "ads", num: "01", title: "FACEBOOK ADS", msg: "Campagnes · ROAS", illustration: "ads" },
+    {
+      id: "ia",
+      num: "02",
+      title: "INTELLIGENCE ARTIFICIELLE",
+      msg: "Prompts · Vitesse",
+      illustration: "ia",
+    },
+    { id: "outils", num: "03", title: "OUTILS", msg: "Web · CRM", illustration: "outils" },
+    { id: "contenu", num: "04", title: "CONTENU", msg: "Réseaux · Vidéo", illustration: "contenu" },
+  ];
 
 const TRACK_LABELS: Record<string, string> = {
   ads: "FACEBOOK ADS",
@@ -108,7 +108,7 @@ export default function CoachingClient({
           </div>
 
           <DimVisualStage
-            initialIndex={0}
+            initialIndex={4}
             variant="banner"
             onActionClick={() => openModal()}
           />
@@ -123,19 +123,17 @@ export default function CoachingClient({
               <MotionReveal key={track.id} delay={idx * 0.05} className="h-full">
                 <button
                   onClick={() => handleTrackClick(track.id)}
-                  className={`group w-full h-full min-h-[168px] sm:min-h-[210px] text-left rounded-2xl sm:rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5 overflow-hidden transition-all duration-300 border ${
-                    isActive
+                  className={`group w-full h-full min-h-[168px] sm:min-h-[210px] text-left rounded-2xl sm:rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5 overflow-hidden transition-all duration-300 border ${isActive
                       ? "bg-[#09090B] text-white border-[#09090B] shadow-xl -translate-y-0.5"
                       : "dim-tile border-[#E4E4E7]"
-                  }`}
+                    }`}
                 >
                   <div className="flex items-start justify-between w-full gap-3">
                     <div
-                      className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shrink-0 transition-colors ${
-                        isActive
+                      className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shrink-0 transition-colors ${isActive
                           ? "bg-white/10 text-white"
                           : "bg-dim-surface group-hover:bg-white/10"
-                      }`}
+                        }`}
                     >
                       <OfferIllustration
                         kind={track.illustration}
@@ -143,11 +141,10 @@ export default function CoachingClient({
                       />
                     </div>
                     <div
-                      className={`w-9 h-9 rounded-full border flex items-center justify-center shrink-0 transition-all duration-300 ${
-                        isActive
+                      className={`w-9 h-9 rounded-full border flex items-center justify-center shrink-0 transition-all duration-300 ${isActive
                           ? "dim-gradient-bg border-transparent text-white rotate-45"
                           : "border-current/25 group-hover:dim-gradient-bg group-hover:border-transparent"
-                      }`}
+                        }`}
                     >
                       <ArrowUpRight className="w-4 h-4" />
                     </div>
@@ -155,7 +152,7 @@ export default function CoachingClient({
 
                   <div className="min-w-0 w-full">
                     <span className="font-heading font-bold text-[11px] uppercase tracking-[0.18em] opacity-50 block mb-1">
-                      {track.num} · {track.msg}
+                      {track.msg}
                     </span>
                     <h2 className="font-display font-extrabold text-lg sm:text-xl lg:text-2xl tracking-[-0.02em] leading-snug break-words">
                       {track.title}
